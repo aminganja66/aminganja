@@ -93,7 +93,7 @@ const jsonLd = {
       name: 'Amin Ganja',
       jobTitle: 'Flutter Developer for Women\'s Health Apps',
       url: `${siteUrl}/`,
-      image: `${siteUrl}/amin-profile.png`,
+      image: `${siteUrl}/amin-nobg.png`,
       email: CONTACT_EMAIL,
       knowsAbout: [
         'Flutter',
