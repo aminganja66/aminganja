@@ -4,6 +4,12 @@ export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.amingan
 // Keep this in sync with LinkedIn, GitHub and any other profile that mentions experience.
 export const EXPERIENCE = '5 years'
 
+// The CV lives in /public. Replace the PDF with the same file name to update every download button.
+export const CV_URL = '/Amin_Ganja_Flutter_Developer_CV.pdf'
+
+// The role the site is aimed at. Keep in sync with the LinkedIn headline.
+export const JOB_TITLE = 'Flutter Developer'
+
 // Token from Google Search Console's "HTML tag" method. Leave empty when the domain is verified through DNS.
 export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''
 

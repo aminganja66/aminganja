@@ -11,28 +11,28 @@ const fadeUp = {
 const steps = [
   {
     num: '01',
-    title: '20-min call',
-    desc: 'We talk about your goal, your users and the data involved.',
+    title: 'Talk it through',
+    desc: 'The goal, the users and what is out of scope, before anything gets built.',
   },
   {
     num: '02',
-    title: 'Fixed scope and price',
-    desc: 'You get both in writing within 48 hours.',
+    title: 'Write the scope',
+    desc: 'Every screen and feature in plain language, and what waits for later.',
   },
   {
     num: '03',
-    title: 'Weekly demos',
-    desc: 'Every week you get a build you can test on your own phone.',
+    title: 'Design the data',
+    desc: 'Tables, roles and access rules first. I test the design with Claude Code to catch edge cases early.',
   },
   {
     num: '04',
-    title: 'Security check',
-    desc: 'I review a security checklist before every release.',
+    title: 'Build in weekly slices',
+    desc: 'A build you can tap through every week. Claude Code drafts, and I review every line.',
   },
   {
     num: '05',
-    title: 'Handover',
-    desc: 'You get the code, the docs and a walkthrough. You own everything.',
+    title: 'Check, then hand over',
+    desc: 'A release checklist, then the code, the docs and a walkthrough.',
   },
 ]
 
@@ -68,7 +68,7 @@ export default function HowIWork() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
             </span>
-            <span className="text-xs md:text-sm text-gray-300 font-medium tracking-wide">The Process</span>
+            <span className="text-xs md:text-sm text-gray-300 font-medium tracking-wide">My workflow</span>
           </motion.div>
 
           {/* Heading */}
@@ -80,7 +80,7 @@ export default function HowIWork() {
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.08 }}
             className="mt-5 text-4xl sm:text-5xl md:text-6xl font-bold text-white text-center text-balance max-w-4xl"
           >
-            How we work together
+            How I take a project from idea to release
           </motion.h2>
 
           <motion.p
@@ -91,7 +91,7 @@ export default function HowIWork() {
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.16 }}
             className="mt-4 text-base md:text-lg text-gray-400 text-center max-w-xl leading-relaxed text-balance"
           >
-            Five steps, with no surprises at the end.
+            The same five steps on every project, whether it is an app, a site or a backend.
           </motion.p>
 
           {/* Desktop: horizontal scroll-linked rail — fills as this section stays pinned */}
@@ -151,15 +151,15 @@ export default function HowIWork() {
           className="w-full max-w-7xl rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.06] via-white/[0.03] to-white/0 px-8 md:px-12 py-6 md:py-8 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <p className="text-sm md:text-base text-gray-300 font-medium tracking-wide text-center sm:text-left">
-            Flutter &nbsp;·&nbsp; FHIR R4 &nbsp;·&nbsp; SMART on FHIR &nbsp;·&nbsp; HIPAA-aware &nbsp;·&nbsp; You own the code
+            Flutter &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; Claude Code &nbsp;·&nbsp; Every line reviewed
           </p>
-          <p className="text-xs md:text-sm text-gray-500 whitespace-nowrap flex-shrink-0 italic">Scope and price in 48 hours</p>
+          <p className="text-xs md:text-sm text-gray-500 whitespace-nowrap flex-shrink-0 italic">Written scope before any code</p>
         </motion.div>
       </div>
 
       <div className="w-full flex justify-center pb-16">
-        <a href="/process" className="group inline-flex items-center gap-1.5 text-gray-500 text-sm font-medium hover:text-white transition-colors duration-300">
-          See the full process, step by step
+        <a href="/services" className="group inline-flex items-center gap-1.5 text-gray-500 text-sm font-medium hover:text-white transition-colors duration-300">
+          See what I build for startups
           <svg className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
           </svg>

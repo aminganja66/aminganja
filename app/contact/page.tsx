@@ -3,28 +3,19 @@ import Navbar from '@/components/navbar'
 import PageHero from '@/components/page-hero'
 import SiteFooter from '@/components/site-footer'
 import ContactForm from '@/components/contact-form'
-import { CONTACT_EMAIL } from '@/lib/site'
+import { Download } from 'lucide-react'
+import { CONTACT_EMAIL, CV_URL } from '@/lib/site'
+
+const title = 'Contact Amin Ganja | Hire a Flutter Developer'
+const description =
+  'Hiring a Flutter or web developer, or have a startup project? Message Amin Ganja in Ahmedabad, India, open to remote roles. Replies within a day.'
 
 export const metadata: Metadata = {
-  title: "Contact Amin Ganja | Women's Health App Developer",
-  description:
-    "Planning a women's health app? Send a message to Amin Ganja, a Flutter developer in Ahmedabad, India, and get an honest reply within a day.",
+  title,
+  description,
   alternates: { canonical: '/contact' },
-  openGraph: {
-    title: "Contact Amin Ganja | Women's Health App Developer",
-    description:
-      "Planning a women's health app? Send a message to Amin Ganja, a Flutter developer in Ahmedabad, India, and get a reply within a day.",
-    url: '/contact',
-    images: [{ url: '/og-image.png' }],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: "Contact Amin Ganja | Women's Health App Developer",
-    description:
-      "Planning a women's health app? Send a message to Amin Ganja, a Flutter developer in Ahmedabad, India, and get a reply within a day.",
-    images: ['/og-image.png'],
-  },
+  openGraph: { title, description, url: '/contact', images: [{ url: '/og-image.png' }], type: 'website' },
+  twitter: { card: 'summary_large_image', title, description, images: ['/og-image.png'] },
 }
 
 const links = [
@@ -36,12 +27,20 @@ const links = [
 const faqs = [
   { q: 'How fast do you reply?', a: 'Usually within 24 hours.' },
   {
-    q: 'Do you work with clients outside India?',
-    a: "Yes. Most of my work is remote. I'm free for calls 7:30 to 10:30 pm IST, which is 9 am to 12 pm US Eastern.",
+    q: 'What kind of role are you looking for?',
+    a: 'A full-time Flutter, mobile or web developer role. Remote comes first, and I am also open to roles based in Ahmedabad. Product companies are my first choice, and I will talk to service companies too.',
+  },
+  {
+    q: 'Do you take freelance projects?',
+    a: 'Yes, for startups. The services page lists what I build: Flutter apps, Next.js sites, Supabase backends and payments.',
+  },
+  {
+    q: 'Can you work with a team in another country?',
+    a: 'Yes. I am based in India and happy to overlap with US, UK or European working hours for meetings.',
   },
   {
     q: 'What should I include in my first message?',
-    a: "Who the app is for and when your pilot or launch starts. That's enough for a first reply.",
+    a: 'For a job, the company and a link to the description. For a project, what you are building and when you want it live. That is enough for a first reply.',
   },
 ]
 
@@ -52,8 +51,8 @@ export default function ContactPage() {
 
       <PageHero
         eyebrow="Get in Touch"
-        title="Contact a women's health app developer"
-        subtitle="Tell me about your app and your launch date. I'll reply within a day."
+        title="Contact a Flutter developer"
+        subtitle="Tell me about the role or the project. I'll reply within a day."
       />
 
       <main className="w-full px-4 md:px-8 pb-24">
@@ -63,10 +62,17 @@ export default function ContactPage() {
           {/* Left: links + FAQ */}
           <div>
             <p className="text-sm md:text-base text-gray-400 leading-relaxed mb-8">
-              Whether you have a full spec or two lines in a notes app, send it over. I&apos;ll read it, ask a few
-              questions if I need to, and tell you honestly whether I&apos;m the right developer for it. If not,
-              I&apos;ll try to point you to someone who is.
+              I&apos;m open to full-time Flutter and mobile developer roles. Send a job description or a short
+              note about your team. I&apos;ll read it and tell you honestly whether I&apos;m a good fit.
             </p>
+            <a
+              href={CV_URL}
+              download
+              className="mb-8 inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white text-black text-sm font-semibold hover:bg-gray-200 transition-colors"
+            >
+              <Download className="w-4 h-4" />
+              Download my CV
+            </a>
             <div className="border-t border-white/10">
               {links.map((link) => (
                 <a

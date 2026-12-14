@@ -7,7 +7,6 @@ import PageHero from '@/components/page-hero'
 import SiteFooter from '@/components/site-footer'
 import { getAllServices, getService } from '@/lib/services'
 import { siteUrl } from '@/lib/site'
-import BookCallLink from '@/components/book-call-link'
 
 export const dynamicParams = false
 
@@ -101,9 +100,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">How I keep the data private</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">How I work on it</h2>
             <ul className="space-y-3">
-              {service.privacy.map((item) => (
+              {service.approach.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm md:text-base text-gray-300 leading-relaxed">
                   <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-emerald-400" />
                   {item}
@@ -111,14 +110,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               ))}
             </ul>
             <p className="mt-6 text-sm text-gray-500 leading-relaxed">
-              The work follows the same five steps as every project: a 20-minute call, a fixed scope and price within 48
-              hours, weekly demos, a security check and a full handover.{' '}
-              <Link href="/process" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                See the process
-              </Link>{' '}
-              or{' '}
-              <Link href="/pricing" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                compare the packages
+              To see how this plays out in a real project, read the{' '}
+              <Link href="/work/society-ledger" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                SocietyLedger case study
               </Link>
               .
             </p>
@@ -150,15 +144,16 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </section>
 
           <section className="text-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/0 px-6 py-10 md:p-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">Have a pilot coming up?</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">Have a project in mind?</h2>
             <p className="text-gray-400 text-sm md:text-base max-w-md mx-auto mb-6">
-              Tell me who the app is for and when you want to launch. I&apos;ll tell you honestly if I&apos;m a good fit.
+              Tell me what you&apos;re building and when you want to launch. I&apos;ll say honestly whether I&apos;m a good fit.
             </p>
-            <BookCallLink
+            <Link
+              href="/contact"
               className="inline-block px-8 py-3 md:py-4 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors duration-300"
             >
-              Book a 20-min call
-            </BookCallLink>
+              Get in touch
+            </Link>
           </section>
 
           <section>

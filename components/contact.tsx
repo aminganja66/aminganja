@@ -2,7 +2,6 @@
 
 import ContactForm from '@/components/contact-form'
 import { motion } from 'framer-motion'
-import BookCallLink from '@/components/book-call-link'
 import { CONTACT_EMAIL } from '@/lib/site'
 
 const fadeUp = {
@@ -57,7 +56,7 @@ export default function Contact() {
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
               </span>
               <span className="text-xs md:text-sm text-gray-300 font-medium tracking-wide">
-                Available · Replies within 24h
+                Open to remote roles · Replies within 24h
               </span>
             </motion.div>
 
@@ -69,7 +68,7 @@ export default function Contact() {
               transition={{ duration: 0.7, ease: 'easeOut', delay: 0.08 }}
               className="mt-6 text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight text-balance"
             >
-              Have a pilot or launch in the next 3 months?
+              Hiring, or got a project?
             </motion.h2>
 
             <motion.p
@@ -80,14 +79,15 @@ export default function Contact() {
               transition={{ duration: 0.7, ease: 'easeOut', delay: 0.16 }}
               className="mt-5 text-base md:text-lg text-gray-400 leading-relaxed max-w-lg text-balance"
             >
-              Let&apos;s make sure your app is ready, and safe. Book a 20-minute call, or send a note and I&apos;ll reply within a day.
+              I&apos;m looking for a full-time Flutter or web developer role, remote first, and I take on startup projects too. Send me the job description or a few lines about your idea and I&apos;ll reply within a day.
             </motion.p>
 
-            <BookCallLink
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
               className="mt-8 inline-block px-8 py-3 md:py-4 bg-white text-black rounded-full font-semibold hover:bg-gray-200 transition-colors duration-300"
             >
-              Book a 20-min call
-            </BookCallLink>
+              Email me
+            </a>
 
             <motion.div
               initial="hidden"

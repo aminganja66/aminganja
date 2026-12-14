@@ -38,10 +38,229 @@ const unsplash = (id: string, w = 1600) =>
 
 const posts: Post[] = [
   {
+    slug: 'flutter-in-app-purchase-product-not-found',
+    title: 'Flutter in_app_purchase: Why Your Product Is Not Found',
+    seoTitle: 'Flutter in_app_purchase: Product Not Found, Causes and Fixes',
+    description:
+      'queryProductDetails returns empty or lists your ID under notFoundIDs? A checklist of the usual causes on iOS and Android, in the order I would check them.',
+    category: 'Flutter',
+    service: 'payments-and-subscriptions-flutter',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    cover: {
+      src: '/og-image.png',
+      alt: 'Amin Ganja, Flutter developer',
+    },
+    sources: [
+      {
+        label: 'Apple Developer Forums, In-App Purchase products suddenly not returned by queryProductDetails',
+        href: 'https://developer.apple.com/forums/thread/788681',
+      },
+      {
+        label: 'flutter_inapp_purchase troubleshooting guide',
+        href: 'https://hyochan.github.io/flutter_inapp_purchase/troubleshooting',
+      },
+      {
+        label: 'RevenueCat community, Flutter iOS "couldn\'t find product" error',
+        href: 'https://community.revenuecat.com/general-questions-7/flutter-ios-platform-exception-couldn-t-find-product-cannot-be-resolved-1985',
+      },
+    ],
+    body: [
+      {
+        type: 'p',
+        text: "You call queryProductDetails, and the response comes back empty. Or your product ID sits in notFoundIDs and the paywall has nothing to show. I have wired in-app purchases into a Flutter education app, and this is the error that costs the most time, because the code is usually fine and the setup is not.",
+      },
+      {
+        type: 'p',
+        text: 'These are the causes developers report most often, in the order I would check them. Everything here comes from the threads listed under Sources. I have not reproduced each one myself.',
+      },
+      { type: 'h2', text: '1. Print notFoundIDs first' },
+      {
+        type: 'p',
+        text: 'The response from queryProductDetails has a notFoundIDs list. Log it. If your ID is in there, the store does not know that product under that exact string, and the problem is on the store side, not in your widget code.',
+      },
+      { type: 'h2', text: '2. The product ID is not the reference name' },
+      {
+        type: 'p',
+        text: 'In App Store Connect, a product has a reference name and a product ID. The reference name is only for your own reports. One developer in the Apple forums hit "not found" because they queried the reference name. Copy the product ID character by character.',
+      },
+      { type: 'h2', text: '3. The product is not ready yet' },
+      {
+        type: 'ul',
+        items: [
+          'The product status should be Ready to Submit or better.',
+          'The paid apps agreement and your bank and tax details must be complete in App Store Connect.',
+          'A new product can take up to 24 hours to propagate.',
+        ],
+      },
+      { type: 'h2', text: '4. Subscriptions behave differently' },
+      {
+        type: 'p',
+        text: 'An Apple support reply in one thread says a subscription may need to be attached to an app version submitted for review before it loads in production. Sandbox testing for subscriptions also differs from one-time purchases, so test them with StoreKit testing or TestFlight and not only on a simulator.',
+      },
+      { type: 'h2', text: '5. It works in Xcode but not in TestFlight' },
+      {
+        type: 'p',
+        text: 'One developer found products loaded with a local StoreKit configuration file in Xcode but came back empty over TestFlight. A local file hides store-side problems. If TestFlight is empty, the setup in App Store Connect is the likely cause.',
+      },
+      { type: 'h2', text: '6. If you use RevenueCat' },
+      {
+        type: 'p',
+        text: 'With purchases_flutter the same problem shows up as "Couldn\'t find product". Threads suggest checking the identifier mapping, upgrading the package, and, for some people, turning off StoreKit 2 support. Results were mixed, so change one thing at a time.',
+      },
+      { type: 'h2', text: 'The order I would check' },
+      {
+        type: 'ul',
+        items: [
+          'Log notFoundIDs and compare each ID with App Store Connect or Play Console.',
+          'Confirm the product status and the agreements.',
+          'Wait a day if the product is new.',
+          'Test on a real device through TestFlight or an internal test track.',
+          'Only then suspect the package.',
+        ],
+      },
+      {
+        type: 'p',
+        text: "If you are adding paid plans to a Flutter app and want help with the store setup, [get in touch](/contact), or read how I handle [payments and subscriptions](/services/payments-and-subscriptions-flutter).",
+      },
+    ],
+  },
+  {
+    slug: 'supabase-vs-firebase-for-flutter',
+    title: 'Supabase vs Firebase for Flutter: How to Choose',
+    seoTitle: 'Supabase vs Firebase for Flutter: How to Choose',
+    description:
+      'Supabase or Firebase for a Flutter app? The deciding questions: relational data, offline needs, access rules and cost. From a developer who ships both.',
+    category: 'Flutter',
+    service: 'supabase-backend-development',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    cover: {
+      src: '/og-image.png',
+      alt: 'Amin Ganja, Flutter developer',
+    },
+    sources: [
+      {
+        label: 'Supabase, Supabase vs Firebase',
+        href: 'https://supabase.com/alternatives/supabase-vs-firebase',
+      },
+      {
+        label: 'LogRocket, Firebase vs Supabase: which is better?',
+        href: 'https://blog.logrocket.com/firebase-vs-supabase-which-is-better/',
+      },
+      {
+        label: 'Supabase docs, Row Level Security',
+        href: 'https://supabase.com/docs/guides/database/row-level-security',
+      },
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'I have used both. Supabase is the backend for my own SocietyLedger app and for a client app in Mexico, and Firebase handled push notifications and chat on another client project. So this is a choice I make on real projects, and the answer changes with the app.',
+      },
+      { type: 'h2', text: 'Choose Supabase when the data has relationships' },
+      {
+        type: 'p',
+        text: 'Supabase is built on PostgreSQL. If your app has users, groups, payments and reports that join across tables, SQL does that naturally. You also get row-level security, which lets the database decide who may read or change each row. Supabase documents this in its guide to Row Level Security, and I use it on every project.',
+      },
+      { type: 'h2', text: 'Choose Firebase when offline use comes first' },
+      {
+        type: 'p',
+        text: 'Firestore has local caching and offline reads and writes built in on mobile. With Supabase you can get realtime events, but an offline-first app needs a local cache, a write queue and a plan for conflicts that you build yourself. If your users work in places with weak signal, count that cost before you choose.',
+      },
+      { type: 'h2', text: 'The questions I ask a client' },
+      {
+        type: 'ul',
+        items: [
+          'Is the data mostly tables that relate to each other, such as users, orders and payments? That points to Supabase.',
+          'Must the app work well with no connection for long stretches? That points to Firebase.',
+          'Do you need reports and exports? SQL makes those easier.',
+          'Might you move hosting later? Supabase is open source and can be self-hosted.',
+          'How many reads and writes will you have? Check each pricing page against your real numbers before you commit.',
+        ],
+      },
+      { type: 'h2', text: 'You can use both' },
+      {
+        type: 'p',
+        text: 'They are not exclusive. I have used Firebase for push notifications and chat next to a different main backend. Pick the main database by the shape of your data, and add the other service for the feature it does best.',
+      },
+      {
+        type: 'p',
+        text: 'If you are choosing a backend for a Flutter app, I can look at your feature list and tell you which way I would go. [Get in touch](/contact) or see my [Flutter and Supabase work](/services/supabase-backend-development).',
+      },
+      {
+        type: 'note',
+        text: 'Pricing and features of both platforms change often, so check their current docs. The comparison above follows the sources listed below and my own project experience.',
+      },
+    ],
+  },
+  {
+    slug: 'supabase-row-level-security-flutter-roles',
+    title: 'Supabase Row Level Security for a Multi-Role Flutter App',
+    seoTitle: 'Supabase Row Level Security for a Multi-Role Flutter App',
+    description:
+      'How I keep three user roles apart in a Flutter and Supabase app: RLS on every table, roles in app_metadata, and server functions instead of raw queries.',
+    category: 'Flutter',
+    service: 'supabase-backend-development',
+    datePublished: '2026-12-14',
+    dateModified: '2026-12-14',
+    cover: {
+      src: '/og-image.png',
+      alt: 'Amin Ganja, Flutter developer',
+    },
+    sources: [
+      {
+        label: 'Supabase docs, Row Level Security',
+        href: 'https://supabase.com/docs/guides/database/row-level-security',
+      },
+      {
+        label: 'Supabase blog, Flutter authorization with RLS',
+        href: 'https://supabase.com/blog/flutter-authorization-with-rls',
+      },
+    ],
+    body: [
+      {
+        type: 'p',
+        text: 'SocietyLedger has three kinds of users: a super admin, a society admin and a member. They open the same app and must never see each other\'s data. The database has 12 tables and more than 44 PostgreSQL functions, and this is how I keep the roles apart.',
+      },
+      { type: 'h2', text: 'Turn on RLS for every table' },
+      {
+        type: 'p',
+        text: 'Once row level security is on, the API returns nothing for a table until you add a policy. That default is what you want: a forgotten table leaks nothing. Supabase\'s docs recommend this approach, and I treat any table without a policy as a bug.',
+      },
+      { type: 'h2', text: 'Keep the role where users cannot edit it' },
+      {
+        type: 'p',
+        text: 'Community guides on Supabase roles suggest storing the role in app_metadata and not in user_metadata, because users can edit their own user_metadata. I follow that. The app reads the role to decide which screens to show, but the database decides what data comes back.',
+      },
+      { type: 'h2', text: 'Let the server run the logic' },
+      {
+        type: 'p',
+        text: 'The app does not run raw queries. Each action, such as recording a payment or listing dues, calls a PostgreSQL function that checks the caller\'s role and society first. If the phone is modified or the app is reverse engineered, the function still refuses.',
+      },
+      { type: 'h2', text: 'What I test' },
+      {
+        type: 'ul',
+        items: [
+          'Log in as each role and try to read another role\'s rows. The result must be empty.',
+          'Call each function with the wrong role. It must fail.',
+          'Check that a member of one society cannot see another society.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The same pattern fits any app with several kinds of users, such as patients and clinicians or buyers and sellers. Read the full [SocietyLedger case study](/work/society-ledger), or [get in touch](/contact) if you need a backend like this.',
+      },
+      {
+        type: 'note',
+        text: 'This is how I build it on my own project. Check the current Supabase docs for your setup, because policy syntax and auth features change between versions.',
+      },
+    ],
+  },
+  {
     slug: 'hipaa-compliant-push-notifications-pregnancy-apps',
     title: 'HIPAA Compliant Push Notifications for Pregnancy Apps',
     seoTitle: 'HIPAA Compliant Push Notifications for Pregnancy Apps',
-    service: 'pregnancy-postpartum-app-development',
     description:
       "HIPAA compliant push notifications for pregnancy and women's health apps, plus two quieter leaks founders miss: crash logs and analytics event names.",
     category: 'Privacy',
@@ -239,7 +458,7 @@ const posts: Post[] = [
       },
       {
         type: 'p',
-        text: "If you're building a pregnancy, fertility, postpartum or menopause app and want someone to run this check with you, [book a 20-minute call](/contact). We'll go through your app together and I'll tell you what I would change first. You can also read how I approach [pregnancy and postpartum app development](/services/pregnancy-postpartum-app-development) and [HIPAA compliant Flutter apps](/services/hipaa-compliant-flutter-app-development), see [how I work](/process), or message me on LinkedIn.",
+        text: "If you're building a pregnancy, fertility, postpartum or menopause app and want someone to run this check with you, [book a 20-minute call](/contact). We'll go through your app together and I'll tell you what I would change first. You can also read about [my Flutter and backend work for startups](/services), or message me on LinkedIn.",
       },
       {
         type: 'note',
@@ -251,7 +470,6 @@ const posts: Post[] = [
     slug: 'improve-user-engagement-health-tech-app',
     title: 'How to Improve User Engagement in a Health Tech App',
     seoTitle: 'Health App User Engagement: What Works | Amin Ganja',
-    service: 'menopause-app-development',
     description:
       "Most people stop using health apps within weeks. Here's what the research says about why, and the practical changes that help users stick around.",
     category: 'Health Tech',
@@ -408,7 +626,7 @@ const posts: Post[] = [
       },
       {
         type: 'p',
-        text: "If you're building a health app and want a second pair of eyes on the engagement side, [get in touch](/contact). I'm happy to look at what you have, even if it's just a rough idea. You can also see [the women's health apps I build](/services) or [why founders work with me](/why-me).",
+        text: "If you're building a health app and want a second pair of eyes on the engagement side, [get in touch](/contact). I'm happy to look at what you have, even if it's just a rough idea. You can also see [what I build for startups](/services).",
       },
       {
         type: 'note',

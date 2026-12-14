@@ -1,15 +1,17 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { EXPERIENCE } from '@/lib/site'
-import BookCallLink from '@/components/book-call-link'
+import { Download } from 'lucide-react'
+import { CV_URL, EXPERIENCE } from '@/lib/site'
 
 export default function Hero() {
   const skills = [
-    'Flutter',
+    'Flutter & Dart',
+    'BLoC',
+    'Next.js & TypeScript',
     'Supabase',
-    'FHIR',
-    'HIPAA-aware',
+    'AI-augmented with Claude Code',
     'Stripe / Razorpay',
     `${EXPERIENCE} in production`,
   ]
@@ -83,7 +85,7 @@ export default function Hero() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
           </span>
           <span className="text-xs md:text-sm text-gray-300 font-medium">
-            Available for new projects · Replies within 24h
+            Open to remote Flutter roles · Replies within 24h
           </span>
         </motion.div>
 
@@ -94,10 +96,10 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
           className="text-[clamp(2.25rem,min(6.5vw,9vh),4.5rem)] font-bold text-white text-center text-balance leading-[1.1]"
         >
-          Secure women&apos;s health apps,{' '}
+          Flutter and web developer{' '}
           <br className="hidden md:block" />
           <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-            built in weeks, not months.
+            who ships apps and sites that work.
           </span>
         </motion.h1>
 
@@ -108,7 +110,7 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.22 }}
           className="text-center text-gray-400 text-lg md:text-xl max-w-2xl mx-auto text-balance"
         >
-          I&apos;m Amin Ganja, a women&apos;s health app developer. I build private Flutter apps for pregnancy, postpartum, fertility and menopause startups, and connect them to hospital records.
+          I&apos;m Amin Ganja, a developer in Ahmedabad. For {EXPERIENCE} I&apos;ve built Flutter apps with BLoC and clean architecture, and I build websites and web apps with Next.js and Supabase. I work with Claude Code to move faster, and I read everything it writes before it ships. Startups can hire me for a project, and teams can hire me full time.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -118,11 +120,12 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.34 }}
           className="flex flex-col sm:flex-row items-center gap-4"
         >
-          <BookCallLink
+          <Link
+            href="/contact"
             className="group relative px-8 md:px-10 py-3 md:py-4 bg-white text-black rounded-full font-semibold text-base md:text-lg overflow-hidden transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-2xl hover:shadow-white/20"
           >
             <span className="relative z-10 flex items-center gap-2">
-              Book a 20-min call
+              Get in touch
               <svg
                 className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
                 fill="none"
@@ -132,12 +135,20 @@ export default function Hero() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </span>
-          </BookCallLink>
+          </Link>
           <a
             href="#my-work"
             className="px-8 md:px-10 py-3 md:py-4 glassmorphism text-white rounded-full font-semibold text-base md:text-lg transition-all duration-300 hover:scale-105 hover:bg-white/10"
           >
             See my work
+          </a>
+          <a
+            href={CV_URL}
+            download
+            className="inline-flex items-center gap-2 px-8 md:px-10 py-3 md:py-4 glassmorphism text-white rounded-full font-semibold text-base md:text-lg transition-all duration-300 hover:scale-105 hover:bg-white/10"
+          >
+            <Download className="w-4 h-4" />
+            Download CV
           </a>
         </motion.div>
 

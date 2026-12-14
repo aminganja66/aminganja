@@ -150,24 +150,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           </section>
 
           <section className="mt-12 rounded-2xl border border-white/10 bg-white/[0.03] p-6 md:p-8">
-            <h2 className="text-xl md:text-2xl font-bold text-white">Building a women&apos;s health app?</h2>
+            <h2 className="text-xl md:text-2xl font-bold text-white">Building an app for your startup?</h2>
             <p className="mt-2 text-gray-400">
-              I build private Flutter apps for femtech startups and clinics.{' '}
+              I build Flutter apps, websites and backends for early teams.{' '}
               {service ? (
                 <>
                   Read about{' '}
                   <Link href={`/services/${service.slug}`} className="text-white underline underline-offset-4">
                     {service.name.toLowerCase()}
                   </Link>
-                  ,{' '}
+                  , or just{' '}
                 </>
               ) : (
                 <>
                   See{' '}
-                  <Link href="/services" className="text-white underline underline-offset-4">what I build</Link>,{' '}
+                  <Link href="/services" className="text-white underline underline-offset-4">what I build</Link>, or just{' '}
                 </>
               )}
-              check the <Link href="/pricing" className="text-white underline underline-offset-4">pricing</Link>, or just{' '}
               <Link href="/contact" className="text-white underline underline-offset-4">tell me about your idea</Link>.
             </p>
           </section>

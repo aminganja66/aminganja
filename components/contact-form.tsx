@@ -60,8 +60,8 @@ export default function ContactForm() {
         <input id="contact-email" type="email" name="email" autoComplete="email" value={formData.email} onChange={handleChange} required maxLength={200} className={inputClass} placeholder="jane@example.com" />
       </div>
       <div>
-        <label htmlFor="contact-message" className="block text-sm font-medium text-gray-300 mb-2">Tell me about your project</label>
-        <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required minLength={10} maxLength={5000} rows={5} className={`${inputClass} resize-none`} placeholder="Who is the app for, and when does your pilot start?" />
+        <label htmlFor="contact-message" className="block text-sm font-medium text-gray-300 mb-2">Message</label>
+        <textarea id="contact-message" name="message" value={formData.message} onChange={handleChange} required minLength={10} maxLength={5000} rows={5} className={`${inputClass} resize-none`} placeholder="The role or the project, and a link if you have one" />
       </div>
       {/* Spam trap: hidden from people, visible to bots */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 overflow-hidden">

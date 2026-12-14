@@ -1,45 +1,24 @@
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, Plus } from 'lucide-react'
+import { Download, Plus } from 'lucide-react'
 import Navbar from '@/components/navbar'
 import PageHero from '@/components/page-hero'
+import ProjectCard from '@/components/project-card'
 import SiteFooter from '@/components/site-footer'
-import BookCallLink from '@/components/book-call-link'
+import { projects } from '@/lib/projects'
+import { CV_URL } from '@/lib/site'
+
+const title = 'Flutter Projects and Case Studies | Amin Ganja'
+const description =
+  'Flutter apps I have built for clients in the USA, Mexico and India, plus my own products. Store listings, the stack and what I worked on in each project.'
 
 export const metadata: Metadata = {
-  title: 'Flutter App Case Studies | Amin Ganja',
-  description:
-    "Flutter and Supabase apps I've built and shipped, with the architecture, security and lessons behind each. I now focus on women's health apps for startups.",
+  title,
+  description,
   alternates: { canonical: '/work' },
-  openGraph: {
-    title: 'Flutter App Case Studies | Amin Ganja',
-    description:
-      "Flutter and Supabase apps I've built and shipped, with the architecture, security and lessons behind each. I now focus on women's health apps for startups.",
-    url: '/work',
-    images: [{ url: '/my_society_ledger.png' }],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Flutter App Case Studies | Amin Ganja',
-    description:
-      "Flutter and Supabase apps I've built and shipped, with the architecture, security and lessons behind each. I now focus on women's health apps for startups.",
-    images: ['/my_society_ledger.png'],
-  },
+  openGraph: { title, description, url: '/work', images: [{ url: '/my_society_ledger.png' }], type: 'website' },
+  twitter: { card: 'summary_large_image', title, description, images: ['/my_society_ledger.png'] },
 }
-
-const caseStudies = [
-  {
-    slug: 'society-ledger',
-    thumbnail: '/my_society_ledger.png',
-    tag: 'MVP in 30 Days',
-    title: 'SocietyLedger: a society management app',
-    description:
-      'A cross-platform Flutter app that digitizes maintenance dues, payment tracking, and expense reporting for residential societies.',
-    tech: ['Flutter', 'Supabase', 'Cloudinary', 'Twilio'],
-  },
-]
 
 const carriesOver = [
   {
@@ -48,7 +27,7 @@ const carriesOver = [
   },
   {
     title: 'No raw queries from the app',
-    body: 'All 44 data operations run as PostgreSQL functions on the server, so the phone never decides who may read what. That is the pattern I use for patient data.',
+    body: 'More than 44 data operations run as PostgreSQL functions on the server, so the phone never decides who may read what. That is the pattern I use for patient data.',
   },
   {
     title: 'A solo build with a fixed scope',
@@ -63,66 +42,27 @@ export default function WorkPage() {
 
       <PageHero
         eyebrow="My Work"
-        title="Flutter app case studies"
-        subtitle="Apps I've designed, built and shipped on my own, and what I learned from each."
+        title="Flutter projects"
+        subtitle="Apps I've built for clients and for myself, with the stack and my part in each."
       />
 
       <main className="w-full px-4 md:px-8 pb-24">
         <div className="max-w-3xl mx-auto space-y-5 text-base md:text-lg text-gray-300 leading-relaxed mb-14 md:mb-16">
           <p>
-            Each case study covers the problem, the decisions I made, the stack, and what I would do differently.
-            I write them for founders who want to know how I think before they hire me, so they are light on
-            jargon.
+            Most of these are client apps, live on the App Store or Google Play. Each page says what the app does,
+            based on its public listing, and separately what I worked on myself.
           </p>
           <p>
-            My focus today is{' '}
-            <Link href="/services" className="text-white underline underline-offset-4">women&apos;s health apps</Link>
-            . The case study below is a product I built on my own from idea to launch. Women&apos;s health projects will
-            be added here as they are published.
+            SocietyLedger is the one I built alone from idea to launch, so it has a full case study. If you need
+            something similar built, see my{' '}
+            <Link href="/services" className="text-white underline underline-offset-4">services for startups</Link>.
           </p>
         </div>
 
         <div className="max-w-6xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          <h2 className="sr-only">Case studies</h2>
-          {caseStudies.map((cs) => (
-            <Link
-              key={cs.slug}
-              href={`/work/${cs.slug}`}
-              className="group flex flex-col h-full rounded-2xl border border-white/10 bg-white/[0.02] overflow-hidden hover:border-white/25 hover:bg-white/[0.04] transition-all duration-300"
-            >
-              <div className="relative aspect-[3/2] overflow-hidden bg-[#0d0d0d] border-b border-white/10">
-                <Image
-                  src={cs.thumbnail}
-                  alt={cs.title}
-                  fill
-                  sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw"
-                  className="object-contain group-hover:scale-[1.05] transition-transform duration-500 ease-out"
-                />
-                <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold tracking-wide bg-black/60 border border-white/15 text-white backdrop-blur-sm">
-                  {cs.tag}
-                </span>
-              </div>
-
-              <div className="flex flex-col flex-1 p-6">
-                <h3 className="text-lg font-bold text-white leading-snug group-hover:text-emerald-300 transition-colors duration-300">
-                  {cs.title}
-                </h3>
-                <p className="mt-2 text-sm text-gray-400 leading-relaxed">{cs.description}</p>
-
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {cs.tech.map((t) => (
-                    <span key={t} className="px-2.5 py-1 text-xs rounded-md border border-white/10 bg-white/[0.03] text-gray-500">
-                      {t}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-auto pt-5 flex items-center gap-1.5 text-sm text-white font-medium">
-                  Read case study
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                </div>
-              </div>
-            </Link>
+          <h2 className="sr-only">Projects</h2>
+          {projects.map((p) => (
+            <ProjectCard key={p.slug} project={p} />
           ))}
 
           <div className="flex flex-col items-center justify-center text-center gap-3 rounded-2xl border border-dashed border-white/15 p-10 min-h-[280px]">
@@ -151,11 +91,7 @@ export default function WorkPage() {
             ))}
           </div>
           <p className="mt-8 text-sm md:text-base text-gray-400 leading-relaxed">
-            For the privacy side specifically, read{' '}
-            <Link href="/services/hipaa-compliant-flutter-app-development" className="text-white underline underline-offset-4">
-              how I build HIPAA compliant Flutter apps
-            </Link>{' '}
-            and the article on{' '}
+            For the privacy side, read my article on{' '}
             <Link href="/blog/hipaa-compliant-push-notifications-pregnancy-apps" className="text-white underline underline-offset-4">
               push notifications in pregnancy apps
             </Link>
@@ -164,15 +100,26 @@ export default function WorkPage() {
         </section>
 
         <div className="max-w-6xl mx-auto text-center mt-20">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Want yours next?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Hiring a Flutter developer?</h2>
           <p className="text-gray-400 text-sm md:text-base max-w-md mx-auto mb-6">
-            Tell me what you&apos;re building and I&apos;ll tell you honestly if it&apos;s a fit.
+            I&apos;m open to remote roles. Send me the job description and I&apos;ll reply within a day.
           </p>
-          <BookCallLink
-            className="inline-block px-8 py-3 md:py-4 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors duration-300 shadow-lg hover:shadow-xl"
-          >
-            Book a 20-min call
-          </BookCallLink>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={CV_URL}
+              download
+              className="inline-flex items-center gap-2 px-8 py-3 md:py-4 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors duration-300 shadow-lg hover:shadow-xl"
+            >
+              <Download className="w-4 h-4" />
+              Download my CV
+            </a>
+            <Link
+              href="/contact"
+              className="px-8 py-3 md:py-4 rounded-lg border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors duration-300"
+            >
+              Get in touch
+            </Link>
+          </div>
         </div>
       </main>
 

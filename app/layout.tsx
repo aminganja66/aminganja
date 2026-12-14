@@ -2,8 +2,7 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata } from 'next'
 import { DM_Serif_Display, Geist, Geist_Mono } from 'next/font/google'
 import CursorGlow from '@/components/cursor-glow'
-import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, siteUrl } from '@/lib/site'
-import { getAllServices } from '@/lib/services'
+import { CONTACT_EMAIL, GOOGLE_SITE_VERIFICATION, JOB_TITLE, siteUrl } from '@/lib/site'
 import './globals.css'
 
 const geistSans = Geist({ variable: '--font-geist-sans', subsets: ['latin'] })
@@ -14,9 +13,9 @@ const geistMono = Geist_Mono({
 // Logo lockup name, matching the A1 Didone lockup in Figma
 const dmSerif = DM_Serif_Display({ variable: '--font-dm-serif', weight: '400', subsets: ['latin'] })
 
-const siteTitle = "Women's Health App Developer | HIPAA-Aware Apps | Amin Ganja"
+const siteTitle = 'Amin Ganja | Flutter and Web Developer, Ahmedabad | Open to Remote'
 const siteDescription =
-  "Flutter developer for femtech startups. I build private pregnancy, postpartum, fertility and menopause apps that connect to hospital records."
+  'Flutter and web developer (Next.js, Supabase) with 5 years of experience, working AI-augmented with Claude Code. Based in Ahmedabad, open to remote roles.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,16 +29,20 @@ export const metadata: Metadata = {
   referrer: 'origin-when-cross-origin',
   formatDetection: { email: false, address: false, telephone: false },
   keywords: [
-    "women's health app developer for startups",
-    'femtech app developer for startups',
-    'pregnancy app developer',
-    'postpartum app development',
-    'fertility app developer',
-    'menopause app developer',
-    'HIPAA compliant app developer for startups',
-    'hire Flutter developer healthcare',
-    'FHIR integration for startups',
-    'affordable femtech MVP',
+    'Flutter developer',
+    'remote Flutter developer',
+    'Flutter developer Ahmedabad',
+    'Flutter developer India',
+    'mobile app developer Flutter',
+    'Flutter BLoC clean architecture',
+    'Flutter Supabase developer',
+    'Next.js developer',
+    'React developer Ahmedabad',
+    'web developer Ahmedabad',
+    'Flutter developer for startups',
+    'Supabase developer',
+    'Claude Code developer',
+    'AI-augmented developer',
   ],
   robots: {
     index: true,
@@ -60,7 +63,7 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Amin Ganja',
     locale: 'en_US',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: "Amin Ganja, Flutter developer for women's health apps" }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'Amin Ganja, Flutter developer' }],
     type: 'website',
   },
   twitter: {
@@ -91,26 +94,45 @@ const jsonLd = {
       '@type': 'Person',
       '@id': `${siteUrl}/#person`,
       name: 'Amin Ganja',
-      jobTitle: 'Flutter Developer for Women\'s Health Apps',
+      jobTitle: JOB_TITLE,
       url: `${siteUrl}/`,
       image: `${siteUrl}/amin-nobg.png`,
       email: CONTACT_EMAIL,
       knowsAbout: [
         'Flutter',
-        'FHIR R4',
-        'SMART on FHIR',
-        'HIPAA Security Rule',
-        "Women's health app development",
-        'Femtech',
+        'Dart',
+        'BLoC state management',
+        'Clean Architecture',
+        'Supabase',
+        'PostgreSQL',
+        'iOS and Android app development',
+        'Next.js',
+        'React',
+        'TypeScript',
+        'Tailwind CSS',
+        'Web development',
+        'Payment integration',
+        'Claude Code',
+        'AI-assisted development',
       ],
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: JOB_TITLE,
+        occupationLocation: { '@type': 'City', name: 'Ahmedabad' },
+        skills: 'Flutter, Dart, BLoC, Clean Architecture, Supabase, Next.js, React, TypeScript',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'L.J. Institute of Engineering and Technology',
+      },
       address: {
         '@type': 'PostalAddress',
         addressLocality: 'Ahmedabad',
+        addressRegion: 'Gujarat',
         addressCountry: 'IN',
       },
       description:
-        "Flutter developer who builds private, HIPAA-aware iOS and Android apps for women's health startups and connects them to hospital records through FHIR.",
-      worksFor: { '@id': `${siteUrl}/#service` },
+        'Flutter and web developer with 5 years of experience building iOS and Android apps, Next.js websites and Supabase backends for startups.',
       sameAs: [
         'https://www.linkedin.com/in/amin-ganja',
         'https://github.com/aminganja66',
@@ -124,43 +146,6 @@ const jsonLd = {
       description: siteDescription,
       publisher: { '@id': `${siteUrl}/#person` },
       inLanguage: 'en',
-    },
-    {
-      '@type': 'ProfessionalService',
-      '@id': `${siteUrl}/#service`,
-      name: "Amin Ganja, Women's Health App Development",
-      url: `${siteUrl}/`,
-      image: `${siteUrl}/og-image.png`,
-      logo: `${siteUrl}/logo.png`,
-      description: siteDescription,
-      provider: { '@id': `${siteUrl}/#person` },
-      areaServed: 'Worldwide',
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Ahmedabad',
-        addressCountry: 'IN',
-      },
-      serviceType: "Women's health mobile app development",
-      slogan: "Secure women's health apps, built in weeks, not months.",
-      audience: {
-        '@type': 'Audience',
-        audienceType: "Women's health, femtech and digital health startups",
-      },
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'sales',
-        email: CONTACT_EMAIL,
-        availableLanguage: 'English',
-        hoursAvailable: 'Mo-Fr 09:00-12:00 America/New_York',
-      },
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: "Women's health app services",
-        itemListElement: getAllServices().map((s) => ({
-          '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: s.h1, url: `${siteUrl}/services/${s.slug}` },
-        })),
-      },
     },
   ],
 }

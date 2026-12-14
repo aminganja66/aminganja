@@ -5,11 +5,10 @@ import Navbar from '@/components/navbar'
 import PageHero from '@/components/page-hero'
 import SiteFooter from '@/components/site-footer'
 import { getAllServices } from '@/lib/services'
-import BookCallLink from '@/components/book-call-link'
 
-const title = "Women's Health App Development Services | Amin Ganja"
+const title = 'Flutter and Web Development Services for Startups | Amin Ganja'
 const description =
-  'Flutter app development for femtech: pregnancy and postpartum, fertility and cycle tracking, menopause, and HIPAA compliant health apps for startups.'
+  'Flutter apps, Next.js websites and web apps, Supabase backends and payment integration for startups, from one developer in Ahmedabad.'
 
 export const metadata: Metadata = {
   title,
@@ -27,22 +26,25 @@ export default function ServicesPage() {
 
       <PageHero
         eyebrow="Services"
-        title="Women's health app development services"
-        subtitle="Private iOS and Android apps for femtech startups and clinical teams, built in Flutter by one developer."
+        title="Flutter and web development for startups"
+        subtitle="Mobile apps, websites, backends and payments from one developer."
       />
 
       <main className="w-full px-4 md:px-8 pb-24">
         <div className="max-w-5xl mx-auto">
           <div className="max-w-3xl mx-auto space-y-5 text-base md:text-lg text-gray-300 leading-relaxed mb-14 md:mb-16">
             <p>
-              Women&apos;s health apps share a few problems that general app agencies tend to underestimate. The data is
-              more sensitive than almost anything else on a phone. Many teams need records from a hospital or clinic
-              system. And most pilots have a start date that won&apos;t move.
+              A young company rarely needs four different agencies. It needs an app, a site, a place to keep the data
+              and a way to get paid, and it needs them to work together. I cover all four, which keeps the decisions in
+              one head.
             </p>
             <p>
-              I focus on four kinds of projects. Each page below explains who it suits, what I usually build, and how the
-              data stays private. If your idea sits somewhere in between, that is normal. Most first versions mix
-              features from two of them.
+              Each page below says who the work suits, what I usually build and how I go about it. Most projects mix
+              two of them, such as an app with a backend or a site with a dashboard behind it.
+            </p>
+            <p>
+              I work AI-augmented with Claude Code, which keeps small projects moving. I read and test everything it
+              writes, so you get code a person stands behind.
             </p>
           </div>
 
@@ -65,15 +67,16 @@ export default function ServicesPage() {
           </div>
 
           <div className="text-center mt-20">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Not sure where your app fits?</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Not sure what you need?</h2>
             <p className="text-gray-400 text-sm md:text-base max-w-md mx-auto mb-6">
-              Send me a few lines about your users and your launch date. I&apos;ll reply within a day.
+              Send me a few lines about your idea and your users. I&apos;ll reply within a day.
             </p>
-            <BookCallLink
+            <Link
+              href="/contact"
               className="inline-block px-8 py-3 md:py-4 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors duration-300"
             >
-              Book a 20-min call
-            </BookCallLink>
+              Get in touch
+            </Link>
           </div>
         </div>
       </main>

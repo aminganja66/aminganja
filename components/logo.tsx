@@ -7,7 +7,7 @@ export default function Logo({ showTagline = true }: { showTagline?: boolean }) 
       <span className="font-display text-lg md:text-xl">Amin Ganja</span>
       {showTagline && (
         <span className="hidden sm:block mt-1 text-[11px] font-sans font-normal text-gray-400">
-          Women&apos;s health app developer
+          Flutter and web developer
         </span>
       )}
     </span>
