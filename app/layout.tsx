@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 // Logo lockup name, matching the A1 Didone lockup in Figma
 const dmSerif = DM_Serif_Display({ variable: '--font-dm-serif', weight: '400', subsets: ['latin'] })
 
-const siteTitle = 'Amin Ganja | Flutter and Web Developer, Ahmedabad | Open to Remote'
+const siteTitle = 'Amin Ganja | MVP Developer for Startups and Flutter Developer, Ahmedabad'
 const siteDescription =
-  'Flutter and web developer (Next.js, Supabase) with 5 years of experience, working AI-augmented with Claude Code. Based in Ahmedabad, open to remote roles.'
+  'I build MVPs for startups with Flutter, Next.js and Supabase, and I join teams as a Flutter developer. 5 years of experience, AI-augmented with Claude Code. Ahmedabad, open to remote work.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   referrer: 'origin-when-cross-origin',
   formatDetection: { email: false, address: false, telephone: false },
   keywords: [
+    'MVP developer for startups',
+    'MVP development India',
+    'startup MVP builder',
     'Flutter developer',
     'remote Flutter developer',
     'Flutter developer Ahmedabad',
@@ -99,6 +102,7 @@ const jsonLd = {
       image: `${siteUrl}/amin-nobg.png`,
       email: CONTACT_EMAIL,
       knowsAbout: [
+        'MVP development for startups',
         'Flutter',
         'Dart',
         'BLoC state management',

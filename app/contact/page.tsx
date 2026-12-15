@@ -8,7 +8,7 @@ import { CONTACT_EMAIL, CV_URL } from '@/lib/site'
 
 const title = 'Contact Amin Ganja | Hire a Flutter Developer'
 const description =
-  'Hiring a Flutter or web developer, or have a startup project? Message Amin Ganja in Ahmedabad, India, open to remote roles. Replies within a day.'
+  'Need an MVP built, or hiring a Flutter or web developer? Message Amin Ganja in Ahmedabad, India, open to remote roles. Replies within a day.'
 
 export const metadata: Metadata = {
   title,

@@ -85,7 +85,7 @@ export default function Hero() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
           </span>
           <span className="text-xs md:text-sm text-gray-300 font-medium">
-            Open to remote Flutter roles · Replies within 24h
+            Open to remote roles and startup MVP projects · Replies within 24h
           </span>
         </motion.div>
 
@@ -96,10 +96,10 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
           className="text-[clamp(2.25rem,min(6.5vw,9vh),4.5rem)] font-bold text-white text-center text-balance leading-[1.1]"
         >
-          Flutter and web developer{' '}
+          MVP builder for startups,{' '}
           <br className="hidden md:block" />
           <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-            who ships apps and sites that work.
+            and a Flutter developer for your team.
           </span>
         </motion.h1>
 
@@ -110,7 +110,7 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.22 }}
           className="text-center text-gray-400 text-lg md:text-xl max-w-2xl mx-auto text-balance"
         >
-          I&apos;m Amin Ganja, a developer in Ahmedabad. For {EXPERIENCE} I&apos;ve built Flutter apps with BLoC and clean architecture, and I build websites and web apps with Next.js and Supabase. I work with Claude Code to move faster, and I read everything it writes before it ships. Startups can hire me for a project, and teams can hire me full time.
+          I&apos;m Amin Ganja, a developer in Ahmedabad. Founders bring me an idea and I build the first version, a Flutter app or a Next.js web app on Supabase, ready for real users. For {EXPERIENCE} I&apos;ve shipped Flutter apps with BLoC and clean architecture. I work with Claude Code to move faster, and I read everything it writes before it ships. Teams can also hire me full time.
         </motion.p>
 
         {/* CTA Buttons */}

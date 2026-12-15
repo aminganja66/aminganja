@@ -126,8 +126,9 @@ export default function AboutPage() {
                 service companies with a strong engineering team too.
               </p>
               <p>
-                Startups can also hire me for a single project. Fintech and health tech suit me well, but any product
-                where quality matters is fine. If that sounds like your team,{' '}
+                Founders can also hire me to build their MVP: the first version of a Flutter app or a Next.js web
+                product, on a Supabase backend. Fintech and health tech suit me well, but any product
+                where quality matters is fine. If that sounds like you,{' '}
                 <a href={`mailto:${CONTACT_EMAIL}`} className="text-white underline underline-offset-4">email me</a>{' '}
                 or use the <Link href="/contact" className="text-white underline underline-offset-4">contact page</Link>.
               </p>

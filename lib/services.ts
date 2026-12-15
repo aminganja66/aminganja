@@ -15,6 +15,73 @@ export type Service = {
 
 const services: Service[] = [
   {
+    slug: 'mvp-development-for-startups',
+    name: 'MVP builder for startups',
+    title: 'MVP Developer for Startups | Flutter and Next.js | Amin Ganja',
+    description:
+      'MVP developer for early-stage startups. A Flutter app for iOS and Android, a Next.js web app, and a Supabase backend, built by one person you talk to directly.',
+    h1: 'MVP development for startups',
+    summary: 'A first version of your app or web product, built by one developer and in front of real users sooner.',
+    intro: [
+      "An MVP exists to answer one question: will people use this? Everything that doesn't help answer it can wait. I help founders pick the smallest version worth building, then build it, so you learn from real users before you spend a bigger budget.",
+      "I've built Flutter apps for five years, plus web apps in Next.js on a Supabase backend. I take one startup project at a time and handle design handoff, code, backend and store release myself. You talk to the person writing the code.",
+    ],
+    audience:
+      'Non-technical founders, solo founders and small early-stage teams who need a first app or web product and have no in-house developer yet.',
+    features: [
+      {
+        title: 'Scope the smallest useful version',
+        body: 'We write down who the first user is, the one job the product does for them, and what waits for version two. Most MVPs fail by carrying too much, so we cut early.',
+      },
+      {
+        title: 'Mobile app, web app, or both',
+        body: 'Flutter gives you iOS and Android from one codebase. Next.js suits a public site or a dashboard that needs search traffic. We pick based on where your users are.',
+      },
+      {
+        title: 'Backend, login and payments',
+        body: 'Supabase and PostgreSQL for data, auth and file storage, with Razorpay, Stripe or in-app purchases when you need to charge.',
+      },
+      {
+        title: 'Store release',
+        body: 'I set up the App Store and Google Play listings and ship the first release with you.',
+      },
+      {
+        title: 'Code you own',
+        body: 'You get the repository and short notes, so a future hire or agency can take over without a rewrite.',
+      },
+    ],
+    approach: [
+      'A written scope first, so we both know what version one includes.',
+      'A build you can tap through on a real phone every week.',
+      'Business rules live on the server, so a modified app cannot get around them.',
+      'I work with Claude Code to move faster, and I read every change before it reaches your repository.',
+      'After launch I can stay on for fixes and the next feature, or hand everything over.',
+    ],
+    faqs: [
+      {
+        q: 'How long does an MVP take?',
+        a: 'It depends on the scope. Send me a short brief and I will give you an estimate and the assumptions behind it, before you commit to anything.',
+      },
+      {
+        q: 'I have no technical co-founder. Is that a problem?',
+        a: 'No. That is who most of this work is for. I explain trade-offs in plain language and write decisions down so you can follow them.',
+      },
+      {
+        q: 'Should I build an app or a website first?',
+        a: 'If your users need push notifications, the camera or offline use, start with the app. If they will find you through search or you sell to businesses, start with the web. We settle it in the first call.',
+      },
+      {
+        q: 'Who owns the code?',
+        a: 'You do. You get the repository and the release notes at every handover.',
+      },
+    ],
+    related: [
+      { label: 'Flutter apps for startups', href: '/services/flutter-app-development-for-startups' },
+      { label: 'Web apps and websites for startups', href: '/services/web-app-development-for-startups' },
+      { label: 'Projects and case studies', href: '/work' },
+    ],
+  },
+  {
     slug: 'flutter-app-development-for-startups',
     name: 'Flutter apps for startups',
     title: 'Flutter App Development for Startups | Amin Ganja',

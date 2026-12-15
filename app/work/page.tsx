@@ -100,9 +100,9 @@ export default function WorkPage() {
         </section>
 
         <div className="max-w-6xl mx-auto text-center mt-20">
-          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Hiring a Flutter developer?</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white mb-4">Building an MVP, or hiring a Flutter developer?</h2>
           <p className="text-gray-400 text-sm md:text-base max-w-md mx-auto mb-6">
-            I&apos;m open to remote roles. Send me the job description and I&apos;ll reply within a day.
+            Send me your idea or the job description and I&apos;ll reply within a day.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a
