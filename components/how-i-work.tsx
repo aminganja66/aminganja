@@ -80,7 +80,7 @@ export default function HowIWork() {
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.08 }}
             className="mt-5 text-4xl sm:text-5xl md:text-6xl font-bold text-white text-center text-balance max-w-4xl"
           >
-            How I take a project from idea to release
+            How I ship an idea, from first call to release
           </motion.h2>
 
           <motion.p
@@ -91,7 +91,7 @@ export default function HowIWork() {
             transition={{ duration: 0.7, ease: 'easeOut', delay: 0.16 }}
             className="mt-4 text-base md:text-lg text-gray-400 text-center max-w-xl leading-relaxed text-balance"
           >
-            The same five steps on every project, whether it is an app, a site or a backend.
+            The same five steps on every project. AI speeds up the drafting, and the scope, the data design and the review stay with me.
           </motion.p>
 
           {/* Desktop: horizontal scroll-linked rail — fills as this section stays pinned */}
@@ -151,7 +151,7 @@ export default function HowIWork() {
           className="w-full max-w-7xl rounded-2xl border border-white/10 bg-gradient-to-r from-white/[0.06] via-white/[0.03] to-white/0 px-8 md:px-12 py-6 md:py-8 flex flex-col sm:flex-row items-center justify-between gap-4"
         >
           <p className="text-sm md:text-base text-gray-300 font-medium tracking-wide text-center sm:text-left">
-            Flutter &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; Claude Code &nbsp;·&nbsp; Every line reviewed
+            Flutter &nbsp;·&nbsp; Next.js &nbsp;·&nbsp; Supabase &nbsp;·&nbsp; Claude Code &nbsp;·&nbsp; Shipped, with every line reviewed
           </p>
           <p className="text-xs md:text-sm text-gray-500 whitespace-nowrap flex-shrink-0 italic">Written scope before any code</p>
         </motion.div>

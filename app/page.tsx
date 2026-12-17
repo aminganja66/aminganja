@@ -1,5 +1,6 @@
 import Navbar from '@/components/navbar'
 import Hero from '@/components/hero'
+import FocusAreas from '@/components/focus-areas'
 import WhoAmI from '@/components/who-am-i'
 import MyWork from '@/components/my-work'
 import Experience from '@/components/experience'
@@ -17,6 +18,7 @@ export default function Page() {
       <Navbar />
       <main>
         <Hero />
+        <FocusAreas />
         <WhoAmI />
         <Experience />
         <HowIWork />

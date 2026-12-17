@@ -68,7 +68,7 @@ export default function Contact() {
               transition={{ duration: 0.7, ease: 'easeOut', delay: 0.08 }}
               className="mt-6 text-4xl sm:text-5xl md:text-6xl font-bold text-white leading-tight text-balance"
             >
-              Hiring, or got a project?
+              Got something to ship?
             </motion.h2>
 
             <motion.p
@@ -79,7 +79,7 @@ export default function Contact() {
               transition={{ duration: 0.7, ease: 'easeOut', delay: 0.16 }}
               className="mt-5 text-base md:text-lg text-gray-400 leading-relaxed max-w-lg text-balance"
             >
-              I&apos;m looking for a full-time Flutter or web developer role, remote first, and I take on startup projects too. Send me the job description or a few lines about your idea and I&apos;ll reply within a day.
+              Hiring a Flutter or web developer, or have a startup idea that needs a first version? Send me the job description or a few lines about the idea and I&apos;ll reply within a day.
             </motion.p>
 
             <a

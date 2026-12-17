@@ -6,9 +6,10 @@ import { usePathname } from 'next/navigation'
 import Logo from '@/components/logo'
 
 const navItems = [
-  { label: 'About', href: '/about' },
-  { label: 'Work', href: '/work' },
   { label: 'Services', href: '/services' },
+  { label: 'Work', href: '/work' },
+  { label: 'Process', href: '/process' },
+  { label: 'About', href: '/about' },
   { label: 'Blog', href: '/blog' },
 ]
 

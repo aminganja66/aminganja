@@ -33,7 +33,14 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = getService(slug)
   if (!service) notFound()
 
-  const others = getAllServices().filter((s) => s.slug !== service.slug)
+  const group = service.group ?? 'startup'
+  const isWomensHealth = group === 'womens-health'
+  // Three related services: the same group first, then the rest.
+  const all = getAllServices().filter((s) => s.slug !== service.slug)
+  const others = [
+    ...all.filter((s) => (s.group ?? 'startup') === group),
+    ...all.filter((s) => (s.group ?? 'startup') !== group),
+  ].slice(0, 3)
   const url = `${siteUrl}/services/${service.slug}`
 
   const jsonLd = {
@@ -47,6 +54,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         serviceType: service.name,
         provider: { '@id': `${siteUrl}/#person` },
         areaServed: 'Worldwide',
+        ...(isWomensHealth && { audience: { '@type': 'Audience', audienceType: "Women's health and femtech startups" } }),
       },
       {
         '@type': 'FAQPage',
@@ -109,13 +117,31 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 </li>
               ))}
             </ul>
-            <p className="mt-6 text-sm text-gray-500 leading-relaxed">
-              To see how this plays out in a real project, read the{' '}
-              <Link href="/work/society-ledger" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                SocietyLedger case study
-              </Link>
-              .
-            </p>
+            {isWomensHealth ? (
+              <p className="mt-6 text-sm text-gray-500 leading-relaxed">
+                See the full{' '}
+                <Link href="/process#womens-health" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  five-step process
+                </Link>{' '}
+                or{' '}
+                <Link href="/why-me" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  why women&apos;s health teams work with me
+                </Link>
+                .
+              </p>
+            ) : (
+              <p className="mt-6 text-sm text-gray-500 leading-relaxed">
+                To see how this plays out in a real project, read the{' '}
+                <Link href="/work/society-ledger" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  SocietyLedger case study
+                </Link>{' '}
+                or see the{' '}
+                <Link href="/process#startup-mvp" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  five-step process
+                </Link>
+                .
+              </p>
+            )}
           </section>
 
           <section>
@@ -144,7 +170,9 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </section>
 
           <section className="text-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/0 px-6 py-10 md:p-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">Have a project in mind?</h2>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
+              {isWomensHealth ? 'Have a pilot or launch coming up?' : 'Have a project in mind?'}
+            </h2>
             <p className="text-gray-400 text-sm md:text-base max-w-md mx-auto mb-6">
               Tell me what you&apos;re building and when you want to launch. I&apos;ll say honestly whether I&apos;m a good fit.
             </p>

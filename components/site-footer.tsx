@@ -6,6 +6,9 @@ import Logo from '@/components/logo'
 const pages = [
   { label: 'About', href: '/about' },
   { label: 'Work', href: '/work' },
+  { label: 'Process', href: '/process' },
+  { label: 'Why me', href: '/why-me' },
+  { label: 'Pricing', href: '/pricing' },
   { label: 'Blog', href: '/blog' },
   { label: 'Contact', href: '/contact' },
   { label: 'Privacy', href: '/privacy' },
@@ -29,7 +32,7 @@ export default function SiteFooter() {
         </nav>
         <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
           <p className="text-xs text-gray-500 text-center lg:text-left">
-            © {new Date().getFullYear()} Amin Ganja · MVP builder and Flutter developer · Ahmedabad, India · Open to remote work
+            © {new Date().getFullYear()} Amin Ganja · MVP builder, femtech app developer and Flutter developer · Ahmedabad, India · Open to remote work
           </p>
           <nav aria-label="Pages" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-gray-500">
             {pages.map((p) => (

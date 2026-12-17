@@ -133,7 +133,7 @@ export default function WhoAmI() {
         transition={{ duration: 0.7, ease: 'easeOut', delay: 0.16 }}
         className="mt-4 text-base md:text-lg text-gray-400 text-center max-w-xl leading-relaxed text-balance"
       >
-        I build Flutter apps and Next.js websites, from the first screen to the release: state management, backend, payments and deployment. I like products where careful engineering matters.
+        Claude Code makes the first draft fast. I decide what gets built, review every line, and carry it through state management, backend, payments and release. Flutter apps and Next.js websites, shipped to real users.
       </motion.p>
 
       {/* Floating photo + orbiting badges */}

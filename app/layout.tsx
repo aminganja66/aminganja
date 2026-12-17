@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 // Logo lockup name, matching the A1 Didone lockup in Figma
 const dmSerif = DM_Serif_Display({ variable: '--font-dm-serif', weight: '400', subsets: ['latin'] })
 
-const siteTitle = 'Amin Ganja | MVP Developer for Startups and Flutter Developer, Ahmedabad'
+const siteTitle = "Amin Ganja | Startup MVP and Women's Health App Developer, Ahmedabad"
 const siteDescription =
-  'I build MVPs for startups with Flutter, Next.js and Supabase, and I join teams as a Flutter developer. 5 years of experience, AI-augmented with Claude Code. Ahmedabad, open to remote work.'
+  "Anyone can open an AI tool. Few know how to ship with it. I build startup MVPs and women's health apps with Flutter, Next.js and Supabase, using Claude Code with every line reviewed. 5 years of Flutter, Ahmedabad."
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -30,6 +30,12 @@ export const metadata: Metadata = {
   formatDetection: { email: false, address: false, telephone: false },
   keywords: [
     'MVP developer for startups',
+    'AI MVP developer',
+    'femtech app developer',
+    "women's health app development",
+    'pregnancy app developer',
+    'fertility app developer',
+    'HIPAA compliant Flutter app',
     'MVP development India',
     'startup MVP builder',
     'Flutter developer',
@@ -66,7 +72,7 @@ export const metadata: Metadata = {
     url: '/',
     siteName: 'Amin Ganja',
     locale: 'en_US',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'Amin Ganja, Flutter developer' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, type: 'image/png', alt: 'Amin Ganja, startup MVP and women\'s health app developer' }],
     type: 'website',
   },
   twitter: {
@@ -103,6 +109,9 @@ const jsonLd = {
       email: CONTACT_EMAIL,
       knowsAbout: [
         'MVP development for startups',
+        "Women's health and femtech app development",
+        'HIPAA-aware Flutter apps',
+        'FHIR and SMART on FHIR',
         'Flutter',
         'Dart',
         'BLoC state management',
@@ -136,7 +145,7 @@ const jsonLd = {
         addressCountry: 'IN',
       },
       description:
-        'Flutter and web developer with 5 years of experience building iOS and Android apps, Next.js websites and Supabase backends for startups.',
+        "Flutter and web developer with 5 years of experience building startup MVPs, women's health apps, Next.js websites and Supabase backends.",
       sameAs: [
         'https://www.linkedin.com/in/amin-ganja',
         'https://github.com/aminganja66',

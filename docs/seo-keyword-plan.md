@@ -60,3 +60,31 @@ A new site cannot out-rank Clutch or Upwork on authority. Authority has to come 
 - Search Console: submit /sitemap.xml, inspect the 5 new URLs, request indexing.
 - After 4 weeks: export queries, find positions 5 to 20, improve those pages first.
 - Rich results test on /services/* (FAQ) and /blog/* (Article).
+
+## Update 17 December 2026: two service lines
+
+The site now sells two things: startup MVPs built with AI, and women's health (femtech) apps. The earlier plan above targeted only Flutter hiring and startup work.
+
+Changes behind this update:
+
+- The redirects that sent /why-me, /process and /pricing to /about were removed, and the four women's health service pages (pregnancy and postpartum, fertility, menopause, HIPAA Flutter) are live again. Before this, /process and /why-me linked to service pages that no longer existed.
+- /why-me, /process and /pricing are back in the sitemap, the footer and (for /process) the main menu.
+- /why-me keeps its title "Why Hire a Femtech App Developer Like Me" because it is the page that already ranks for "femtech app developer" (page 2, per the site owner, not measured here).
+
+Keyword to page map for the new line. Search volume is Unknown for all of these (no tool data), and positions come from the site owner, not from a measurement.
+
+| Keyword | Page |
+|---|---|
+| femtech app developer | /why-me (existing, page 2) |
+| women's health app development | /services#group-womens-health, /process |
+| pregnancy app developer, postpartum app development | /services/pregnancy-postpartum-app-development |
+| fertility app developer, cycle tracking app development | /services/fertility-app-development |
+| menopause app development | /services/menopause-app-development |
+| HIPAA compliant Flutter app | /services/hipaa-compliant-flutter-app-development |
+| MVP developer for startups, AI MVP developer | /services/mvp-development-for-startups, /process#startup-mvp |
+
+Rules for the next edits:
+
+- Do not change the title, H1 or opening text of /why-me while it sits on page 2.
+- Link to /why-me with the anchor text "femtech app developer" from the homepage and service pages.
+- Check Search Console for "femtech app developer" weekly for 4 weeks after the redirects come off, because the redirect may already have been served to Google.

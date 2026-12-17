@@ -7,6 +7,8 @@ import { CV_URL, EXPERIENCE } from '@/lib/site'
 
 export default function Hero() {
   const skills = [
+    'Startup MVPs',
+    "Women's health apps",
     'Flutter & Dart',
     'BLoC',
     'Next.js & TypeScript',
@@ -85,7 +87,7 @@ export default function Hero() {
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
           </span>
           <span className="text-xs md:text-sm text-gray-300 font-medium">
-            Open to remote roles and startup MVP projects · Replies within 24h
+            Open to startup MVPs, women's health apps and remote roles · Replies within 24h
           </span>
         </motion.div>
 
@@ -96,10 +98,10 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
           className="text-[clamp(2.25rem,min(6.5vw,9vh),4.5rem)] font-bold text-white text-center text-balance leading-[1.1]"
         >
-          MVP builder for startups,{' '}
+          I build startup MVPs{' '}
           <br className="hidden md:block" />
           <span className="bg-gradient-to-r from-white via-gray-200 to-gray-400 bg-clip-text text-transparent">
-            and a Flutter developer for your team.
+            and women&apos;s health apps.
           </span>
         </motion.h1>
 
@@ -110,7 +112,10 @@ export default function Hero() {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.22 }}
           className="text-center text-gray-400 text-lg md:text-xl max-w-2xl mx-auto text-balance"
         >
-          I&apos;m Amin Ganja, a developer in Ahmedabad. Founders bring me an idea and I build the first version, a Flutter app or a Next.js web app on Supabase, ready for real users. For {EXPERIENCE} I&apos;ve shipped Flutter apps with BLoC and clean architecture. I work with Claude Code to move faster, and I read everything it writes before it ships. Teams can also hire me full time.
+          <span className="block text-white font-medium mb-3">
+            Anyone can open an AI tool. Few know how to ship with it.
+          </span>
+          I&apos;m Amin Ganja, a Flutter developer in Ahmedabad with {EXPERIENCE} in production. I build first versions for founders and women&apos;s health apps with privacy built in, using Claude Code with every line reviewed.
         </motion.p>
 
         {/* CTA Buttons */}
@@ -137,10 +142,10 @@ export default function Hero() {
             </span>
           </Link>
           <a
-            href="#my-work"
+            href="/services"
             className="px-8 md:px-10 py-3 md:py-4 glassmorphism text-white rounded-full font-semibold text-base md:text-lg transition-all duration-300 hover:scale-105 hover:bg-white/10"
           >
-            See my work
+            See services
           </a>
           <a
             href={CV_URL}
