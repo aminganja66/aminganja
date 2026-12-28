@@ -3,6 +3,7 @@ export type Project = {
   name: string
   tag: string // small label on the card, for example "Education · USA"
   summary: string // one or two sentences for cards
+  description?: string // Search and social preview
   thumbnail?: string
   href?: string // set when the project has its own hand-written page
   facts: { label: string; value: string }[]
@@ -19,12 +20,16 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'the-asl-shop',
+    description: 'See how I connected in-app purchases to course access in The ASL Shop so learners could open paid American Sign Language lessons on their phones.',
     thumbnail: '/projects/the-asl-shop.webp',
-    thumbnailSource: { label: 'Google Play listing', href: 'https://play.google.com/store/apps/details?id=com.theaslshop' },
+    thumbnailSource: {
+      label: 'Google Play listing',
+      href: 'https://play.google.com/store/apps/details?id=com.theaslshop',
+    },
     name: 'The ASL Shop',
     tag: 'Education · USA',
     summary:
-      'A Flutter app for learning American Sign Language, with paid video courses, in-app purchases and video streaming.',
+      'Learners buy an American Sign Language course and open the paid lessons on their phones.',
     facts: [
       { label: 'Client', value: 'The ASL Shop, LLC (USA)' },
       { label: 'My role', value: 'Sr. Flutter Developer' },
@@ -36,24 +41,33 @@ export const projects: Project[] = [
       'Learners follow self-paced courses with saved progress, look up signs in a dictionary of more than 2,000 videos, practice fingerspelling and join live practice sessions. A community area lets them post and reply. Access runs on subscription plans, and live group classes are sold separately.',
     ],
     built: [
-      'Built the Flutter app with BLoC state management.',
-      'Integrated in-app purchases, so paid content unlocks after a purchase.',
-      'Integrated Mux for video streaming.',
+      'I used BLoC to manage screen state in Flutter.',
+      'I connected in-app purchases to course access so a learner can open a paid lesson after checkout.',
+      'The lesson player streams video through Mux.',
     ],
     stack: ['Flutter', 'Dart', 'BLoC', 'In-app purchases', 'Mux'],
     stores: [
-      { label: 'App Store', href: 'https://apps.apple.com/us/app/the-asl-shop/id6738464451' },
-      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.theaslshop' },
+      {
+        label: 'App Store',
+        href: 'https://apps.apple.com/us/app/the-asl-shop-learn-asl/id6738464451',
+      },
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.theaslshop',
+      },
     ],
   },
   {
     slug: 'dyshez',
+    description: 'How I connected Flutter to Supabase and added Google Maps to Dyshez so diners in Mexico could find nearby restaurants on their phones.',
     thumbnail: '/projects/dyshez.webp',
-    thumbnailSource: { label: 'Google Play listing', href: 'https://play.google.com/store/apps/details?id=com.dyshez.app' },
+    thumbnailSource: {
+      label: 'Google Play listing',
+      href: 'https://play.google.com/store/apps/details?id=com.dyshez.app',
+    },
     name: 'Dyshez',
     tag: 'Food and restaurants · Mexico',
-    summary:
-      'A food app for diners and restaurants in Mexico, built on Supabase with Google Maps and a full CI/CD and monitoring setup.',
+    summary: 'Diners in Mexico can find nearby restaurants on a map.',
     facts: [
       { label: 'Client', value: 'Dyshez Solutions (Mexico)' },
       { label: 'My role', value: 'Sr. Flutter Developer' },
@@ -62,42 +76,61 @@ export const projects: Project[] = [
     ],
     about: [
       'Dyshez connects diners with restaurants, chefs and food entrepreneurs. It works as a marketplace with sales and customer-loyalty tools, and the publisher is Dyshez Solutions SAPI de CV.',
-      'Recent versions of the app mention QR validation, a social feed, a leaderboard, rewards, a referral system and restaurant suggestions. The Android listing shows more than 5,000 downloads.',
+      'Recent versions of the app mention QR validation, a social feed, a leaderboard, rewards, a referral system and restaurant suggestions.',
     ],
     built: [
-      'Built the app on a Supabase backend.',
-      'Added Google Maps.',
-      'Set up Codemagic CI/CD for builds and releases.',
-      'Set up Shorebird, so fixes can reach users as over-the-air patches without a full store release.',
-      'Added Sentry for error monitoring.',
+      'I connected the Flutter app to Supabase and added Google Maps for restaurant discovery.',
+      'I set up Codemagic to automate builds and Sentry to report errors. I also added Shorebird so the team could send compatible fixes over the air.',
     ],
-    stack: ['Flutter', 'Dart', 'Supabase', 'Google Maps', 'Codemagic', 'Shorebird', 'Sentry'],
+    stack: [
+      'Flutter',
+      'Dart',
+      'Supabase',
+      'Google Maps',
+      'Codemagic',
+      'Shorebird',
+      'Sentry',
+    ],
     stores: [
-      { label: 'App Store (Mexico)', href: 'https://apps.apple.com/mx/app/dyshez/id6474236767' },
-      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.dyshez.app' },
+      {
+        label: 'App Store (Mexico)',
+        href: 'https://apps.apple.com/mx/app/dyshez/id6474236767',
+      },
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.dyshez.app',
+      },
     ],
   },
   {
-    slug: 'society-ledger',
+    slug: 'societyledger',
+    description: 'How I built SocietyLedger with Flutter and Supabase so housing societies can track maintenance dues, match receipts to flats and record shared expenses.',
     name: 'SocietyLedger',
-    tag: 'Own product · Flutter and Supabase',
+    tag: 'Independent product · India',
     summary:
-      'A society management app for maintenance dues, payment tracking and expenses. Built on my own, from the database to the release.',
+      'Residents upload a receipt against their maintenance dues. The housing society can see which flat paid.',
     thumbnail: '/my_society_ledger.png',
-    href: '/work/society-ledger',
-    facts: [],
-    about: [],
-    built: [],
+    facts: [{ label: 'Role', value: 'Independent developer' }],
+    about: [
+      'A resident who has already paid needs a way to show which bill the payment covers. The dashboard puts Upload Proof next to the outstanding amount and due date.',
+    ],
+    built: [
+      'I built SocietyLedger from the database through the mobile release. Residents can attach proof to their dues. The society can check what it collected and record shared expenses. I use Supabase row-level security to keep one society’s payment records out of another society’s queries.',
+    ],
     stack: ['Flutter', 'Supabase', 'Cloudinary', 'Twilio'],
     stores: [],
   },
   {
     slug: 'sindhu-bhavan-ahmedabad',
     thumbnail: '/projects/sindhu-bhavan-ahmedabad.webp',
-    thumbnailSource: { label: 'Google Play listing', href: 'https://play.google.com/store/apps/details?id=com.sindhusevasamaj' },
+    thumbnailSource: {
+      label: 'Google Play listing',
+      href: 'https://play.google.com/store/apps/details?id=com.sindhusevasamaj',
+    },
     name: 'Sindhu Bhavan Ahmedabad',
     tag: 'Community · India',
-    summary: 'A Flutter app for a cultural and charitable hub in Ahmedabad, live on Google Play.',
+    summary:
+      'A Flutter app for a cultural and charitable hub in Ahmedabad, live on Google Play.',
     facts: [
       { label: 'Region', value: 'Ahmedabad, India' },
       { label: 'My role', value: 'Flutter Developer' },
@@ -105,17 +138,23 @@ export const projects: Project[] = [
       { label: 'Category', value: 'Community' },
     ],
     about: [
-      'The Google Play listing describes Sindhu Bhavan Ahmedabad as a cultural and charitable hub that promotes unity and heritage. The listing showed more than 1,000 downloads when I checked.',
+      'The Google Play listing describes Sindhu Bhavan Ahmedabad as a cultural and charitable hub that promotes unity and heritage.',
     ],
     built: ['Built the Flutter app, which is live on Google Play.'],
     stack: ['Flutter', 'Dart'],
-    stores: [{ label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.sindhusevasamaj' }],
+    stores: [
+      {
+        label: 'Google Play',
+        href: 'https://play.google.com/store/apps/details?id=com.sindhusevasamaj',
+      },
+    ],
   },
   {
     slug: 'social-entertainment-app',
     name: 'Social and entertainment app',
     tag: 'Social media · India · current',
-    summary: 'A social media and entertainment app for a client in India. I am working on it now.',
+    summary:
+      'A social media and entertainment app for a client in India. I am working on it now.',
     facts: [
       { label: 'Region', value: 'India' },
       { label: 'My role', value: 'Flutter Developer' },
@@ -130,7 +169,13 @@ export const projects: Project[] = [
       'Added Firebase push notifications and Firebase chat.',
       'Added Google Places search.',
     ],
-    stack: ['Flutter', 'Dart', 'REST APIs', 'Firebase (FCM, Chat)', 'Google Places'],
+    stack: [
+      'Flutter',
+      'Dart',
+      'REST APIs',
+      'Firebase (FCM, Chat)',
+      'Google Places',
+    ],
     stores: [],
   },
 ]

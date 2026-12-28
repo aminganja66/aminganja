@@ -15,14 +15,32 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'invalid_request' }, { status: 400 })
   }
 
+  if (!body || typeof body !== 'object' || Array.isArray(body))
+    return NextResponse.json({ error: 'invalid_request' }, { status: 400 })
   // Hidden field that real visitors never fill in. Bots usually do.
   if (typeof body.website === 'string' && body.website.trim() !== '') {
     return NextResponse.json({ ok: true })
   }
 
-  const name = String(body.name ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, 120)
-  const email = String(body.email ?? '').trim().slice(0, 200)
-  const message = String(body.message ?? '').trim().slice(0, 5000)
+  if (
+    typeof body.name !== 'string' ||
+    typeof body.email !== 'string' ||
+    typeof body.message !== 'string' ||
+    body.name.length > 120 ||
+    body.email.length > 200 ||
+    body.message.length > 5000
+  )
+    return NextResponse.json({ error: 'invalid_fields' }, { status: 400 })
+  const name = String(body.name ?? '')
+    .replace(/[\r\n]+/g, ' ')
+    .trim()
+    .slice(0, 120)
+  const email = String(body.email ?? '')
+    .trim()
+    .slice(0, 200)
+  const message = String(body.message ?? '')
+    .trim()
+    .slice(0, 5000)
 
   if (!name || !emailPattern.test(email) || message.length < 10) {
     return NextResponse.json({ error: 'invalid_fields' }, { status: 400 })
@@ -36,10 +54,16 @@ export async function POST(req: Request) {
 
   try {
     const res = await fetch('https://api.resend.com/emails', {
+      signal: AbortSignal.timeout(10000),
       method: 'POST',
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
       body: JSON.stringify({
-        from: process.env.CONTACT_FROM || 'Website contact form <onboarding@resend.dev>',
+        from:
+          process.env.CONTACT_FROM ||
+          'Website contact form <onboarding@resend.dev>',
         to: [to],
         reply_to: email,
         subject: `New message from ${name}`,
@@ -48,7 +72,7 @@ export async function POST(req: Request) {
     })
     if (!res.ok) {
       // Visible in the hosting logs only, never sent to the visitor
-      console.error('Contact form: Resend rejected the email', res.status, await res.text())
+      console.error('Contact form: Resend rejected the email', res.status)
       return NextResponse.json({ error: 'send_failed' }, { status: 502 })
     }
   } catch (err) {

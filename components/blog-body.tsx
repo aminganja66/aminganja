@@ -38,7 +38,7 @@ export default function BlogBody({ blocks }: { blocks: Block[] }) {
         switch (b.type) {
           case 'h2':
             return (
-              <h2 key={i} className="pt-8 text-2xl md:text-3xl font-bold text-white text-balance">
+              <h2 key={i} className="pt-8 text-2xl md:text-3xl font-semibold text-white text-balance">
                 {b.text}
               </h2>
             )

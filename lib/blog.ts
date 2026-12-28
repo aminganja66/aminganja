@@ -38,6 +38,111 @@ const unsplash = (id: string, w = 1600) =>
 
 const posts: Post[] = [
   {
+    slug: 'flutter-project-handover',
+    title: 'Can another developer finish my Flutter app?',
+    seoTitle: 'Flutter App Handover Checklist for Founders | Amin Ganja',
+    description: 'Switching Flutter developers? Check the source code, store access and last working build before you pay someone to finish your app.',
+    category: 'Planning',
+    datePublished: '2026-12-28',
+    dateModified: '2026-12-28',
+    cover: { src: '/share.png', alt: 'Amin Ganja, mobile app developer' },
+    service: 'flutter-app-repair',
+    sources: [],
+    body: [
+      { type: 'p', text: 'Yes, if the next developer can get the app running from the code you have. Before you ask for a price to finish it, ask the outgoing developer to show you which version of the code produced the build on your phone.' },
+      { type: 'h2', text: 'Ask for one demonstration' },
+      { type: 'p', text: 'Imagine you’ve paid for a course app. You can watch a lesson on the demo phone. Can a new learner buy the course, close the app and come back tomorrow to watch it? Ask to see that with a test account. Write down where the demonstration stops.' },
+      { type: 'p', text: 'If the lesson only plays on the demo phone, “finish the video player” may be the wrong brief. The missing piece could be the link between a purchase and the learner’s account.' },
+      { type: 'h2', text: 'What to collect before the handover' },
+      { type: 'ul', items: [
+        'Access to the code repository, including the branch or saved version that matches the last release.',
+        'Setup notes with the Flutter version, build steps and a list of outside services the app uses.',
+        'The names of the people who control the Apple, Google Play and backend accounts. Keep passwords and signing keys out of the brief.',
+        'A list of recurring bills. For a course app, check video hosting as well as the database.',
+        'A short recording of the last working build using sample data, plus the steps that still fail.',
+      ] },
+      { type: 'h2', text: 'What if you only have the app on your phone?' },
+      { type: 'p', text: 'You can still show what works. Start by asking whoever delivered the app where the source lives and who can invite you to the project. An installation file alone won’t let me continue from the original Flutter project.' },
+      { type: 'h2', text: 'Give the first paid task a clear finish line' },
+      { type: 'p', text: 'I’d ask for a build made from the handed-over code, a list of anything that blocked it and a recommendation on the first repair. Agree on the investigation fee in advance. You can then decide whether the next quote covers the work you actually need.' },
+      { type: 'h2', text: 'A first email you can adapt' },
+      { type: 'note', text: 'Our Android test build plays sample lessons. After a test purchase, the course is still locked. We have the repository and control the store account. Can you check whether our code matches the test build and quote the checkout fix separately?' },
+    ],
+  },
+  {
+    slug: 'first-version-of-my-app',
+    title: 'What belongs in the first version of my app?',
+    category: 'Planning',
+    datePublished: '2026-12-28',
+    dateModified: '2026-12-28',
+    description:
+      'Use one real task to decide what to build now and what can wait. Here’s how I’d scope a payment record for a housing society.',
+    cover: {
+      src: '/my_society_ledger.png',
+      alt: 'SocietyLedger maintenance dashboard and features',
+    },
+    sources: [],
+    service: 'mvp-development-for-startups',
+    body: [
+      {
+        type: 'p',
+        text: 'Imagine a resident has paid the monthly maintenance bill. The treasurer still has the flat marked unpaid. What would each person need to see to clear that up?',
+      },
+      { type: 'h2', text: 'Write down what counts as finished' },
+      {
+        type: 'p',
+        text: '“Upload a receipt” sounds like a complete feature. But if the treasurer has to ask which flat it came from, the resident is still waiting. I’d start with a bill that already has a flat number and a month attached. Let the resident open that bill and add the receipt there.',
+      },
+      { type: 'h2', text: 'Try it from the other side' },
+      {
+        type: 'p',
+        text: 'Give someone else the treasurer’s job. Can they find the receipt, check the amount and mark the bill paid? Switch back to the resident’s phone. What does the balance say now?',
+      },
+      {
+        type: 'p',
+        text: 'Try a blurry photo next. The resident needs a way to replace it. A chart of annual collections can wait until people are recording payments reliably.',
+      },
+      {
+        type: 'note',
+        text: 'For your own idea, finish this sentence before you list features. “I’ll know it works when someone can …” Then write down how you’ll check.',
+      },
+    ],
+  },
+  {
+    slug: 'mobile-app-development-cost',
+    title: 'What affects the cost of a mobile app?',
+    category: 'Planning',
+    datePublished: '2026-12-28',
+    dateModified: '2026-12-28',
+    description:
+      'Two course apps can look identical and cost different amounts to build. Compare the work behind a single Play button.',
+    cover: { src: '/share.png', alt: 'Amin Ganja, mobile app developer' },
+    sources: [],
+    service: 'flutter-app-development-for-startups',
+    body: [
+      {
+        type: 'p',
+        text: 'Take a lesson screen with a title, a thumbnail and a Play button. If the video is free, I can open the player as soon as someone taps it. If it’s paid, I have a few questions before I can quote.',
+      },
+      { type: 'h2', text: 'What has the learner bought?' },
+      {
+        type: 'p',
+        text: 'A single course and a monthly subscription need different checks. What happens when a learner switches phones? Can they restore access? Should a downloaded lesson still play after a subscription ends? Each answer adds a scenario to build and test.',
+      },
+      { type: 'h2', text: 'Who puts the lessons online?' },
+      {
+        type: 'p',
+        text: 'If you already have a course website, send a description of how you publish a lesson. I’ll check whether the app can use that system. Building a new editor for instructors would be a separate piece of work.',
+      },
+      { type: 'h2', text: 'Compare the same scope' },
+      {
+        type: 'p',
+        text: 'Ask each developer to price the same example, including a purchase on one phone and a restore on another. Check whether store submission and fixes after launch are included. Put recurring video hosting costs on a separate line so you can budget for the second month too.',
+      },
+    ],
+  },
+
+  {
     slug: 'flutter-in-app-purchase-product-not-found',
     title: 'Flutter in_app_purchase: Why Your Product Is Not Found',
     seoTitle: 'Flutter in_app_purchase: Product Not Found, Causes and Fixes',
@@ -48,12 +153,13 @@ const posts: Post[] = [
     datePublished: '2026-12-14',
     dateModified: '2026-12-14',
     cover: {
-      src: '/og-image.png',
+      src: '/share.png',
       alt: 'Amin Ganja, Flutter developer',
     },
     sources: [
       {
-        label: 'Apple Developer Forums, In-App Purchase products suddenly not returned by queryProductDetails',
+        label:
+          'Apple Developer Forums, In-App Purchase products suddenly not returned by queryProductDetails',
         href: 'https://developer.apple.com/forums/thread/788681',
       },
       {
@@ -61,14 +167,15 @@ const posts: Post[] = [
         href: 'https://hyochan.github.io/flutter_inapp_purchase/troubleshooting',
       },
       {
-        label: 'RevenueCat community, Flutter iOS "couldn\'t find product" error',
+        label:
+          'RevenueCat community, Flutter iOS "couldn\'t find product" error',
         href: 'https://community.revenuecat.com/general-questions-7/flutter-ios-platform-exception-couldn-t-find-product-cannot-be-resolved-1985',
       },
     ],
     body: [
       {
         type: 'p',
-        text: "You call queryProductDetails, and the response comes back empty. Or your product ID sits in notFoundIDs and the paywall has nothing to show. I have wired in-app purchases into a Flutter education app, and this is the error that costs the most time, because the code is usually fine and the setup is not.",
+        text: 'You call queryProductDetails, and the response comes back empty. Or your product ID sits in notFoundIDs and the paywall has nothing to show. I have wired in-app purchases into a Flutter education app, and this is the error that costs the most time, because the code is usually fine and the setup is not.',
       },
       {
         type: 'p',
@@ -121,7 +228,7 @@ const posts: Post[] = [
       },
       {
         type: 'p',
-        text: "If you are adding paid plans to a Flutter app and want help with the store setup, [get in touch](/contact), or read how I handle [payments and subscriptions](/services/payments-and-subscriptions-flutter).",
+        text: 'If you are adding paid plans to a Flutter app and want help with the store setup, [get in touch](/contact), or read how I handle [payments and subscriptions](/services/payments-and-subscriptions-flutter).',
       },
     ],
   },
@@ -136,7 +243,7 @@ const posts: Post[] = [
     datePublished: '2026-12-14',
     dateModified: '2026-12-14',
     cover: {
-      src: '/og-image.png',
+      src: '/share.png',
       alt: 'Amin Ganja, Flutter developer',
     },
     sources: [
@@ -205,7 +312,7 @@ const posts: Post[] = [
     datePublished: '2026-12-14',
     dateModified: '2026-12-14',
     cover: {
-      src: '/og-image.png',
+      src: '/share.png',
       alt: 'Amin Ganja, Flutter developer',
     },
     sources: [
@@ -221,12 +328,12 @@ const posts: Post[] = [
     body: [
       {
         type: 'p',
-        text: 'SocietyLedger has three kinds of users: a super admin, a society admin and a member. They open the same app and must never see each other\'s data. The database has 12 tables and more than 44 PostgreSQL functions, and this is how I keep the roles apart.',
+        text: "SocietyLedger has three kinds of users: a super admin, a society admin and a member. They open the same app and must never see each other's data. The database has 12 tables and more than 44 PostgreSQL functions, and this is how I keep the roles apart.",
       },
       { type: 'h2', text: 'Turn on RLS for every table' },
       {
         type: 'p',
-        text: 'Once row level security is on, the API returns nothing for a table until you add a policy. That default is what you want: a forgotten table leaks nothing. Supabase\'s docs recommend this approach, and I treat any table without a policy as a bug.',
+        text: "Once row level security is on, the API returns nothing for a table until you add a policy. That default is what you want: a forgotten table leaks nothing. Supabase's docs recommend this approach, and I treat any table without a policy as a bug.",
       },
       { type: 'h2', text: 'Keep the role where users cannot edit it' },
       {
@@ -236,20 +343,20 @@ const posts: Post[] = [
       { type: 'h2', text: 'Let the server run the logic' },
       {
         type: 'p',
-        text: 'The app does not run raw queries. Each action, such as recording a payment or listing dues, calls a PostgreSQL function that checks the caller\'s role and society first. If the phone is modified or the app is reverse engineered, the function still refuses.',
+        text: "The app does not run raw queries. Each action, such as recording a payment or listing dues, calls a PostgreSQL function that checks the caller's role and society first. If the phone is modified or the app is reverse engineered, the function still refuses.",
       },
       { type: 'h2', text: 'What I test' },
       {
         type: 'ul',
         items: [
-          'Log in as each role and try to read another role\'s rows. The result must be empty.',
+          "Log in as each role and try to read another role's rows. The result must be empty.",
           'Call each function with the wrong role. It must fail.',
           'Check that a member of one society cannot see another society.',
         ],
       },
       {
         type: 'p',
-        text: 'The same pattern fits any app with several kinds of users, such as patients and clinicians or buyers and sellers. Read the full [SocietyLedger case study](/work/society-ledger), or [get in touch](/contact) if you need a backend like this.',
+        text: 'The same pattern fits any app with several kinds of users, such as patients and clinicians or buyers and sellers. Read the full [SocietyLedger case study](/work/societyledger), or [get in touch](/contact) if you need a backend like this.',
       },
       {
         type: 'note',
@@ -274,7 +381,7 @@ const posts: Post[] = [
     sources: [
       {
         label:
-          'FTC (2021), Developer of Popular Women\'s Fertility-Tracking App Settles FTC Allegations that It Misled Consumers About the Disclosure of their Health Data (Flo Health)',
+          "FTC (2021), Developer of Popular Women's Fertility-Tracking App Settles FTC Allegations that It Misled Consumers About the Disclosure of their Health Data (Flo Health)",
         href: 'https://www.ftc.gov/news-events/news/press-releases/2021/01/developer-popular-womens-fertility-tracking-app-settles-ftc-allegations-it-misled-consumers-about',
       },
       {
@@ -284,19 +391,22 @@ const posts: Post[] = [
       },
       {
         label:
-          'FTC (2023), FTC Enforcement Action to Bar GoodRx from Sharing Consumers\' Sensitive Health Info for Advertising',
+          "FTC (2023), FTC Enforcement Action to Bar GoodRx from Sharing Consumers' Sensitive Health Info for Advertising",
         href: 'https://www.ftc.gov/news-events/news/press-releases/2023/02/ftc-enforcement-action-bar-goodrx-sharing-consumers-sensitive-health-info-advertising',
       },
       {
-        label: 'FTC (2024), FTC Finalizes Changes to the Health Breach Notification Rule',
+        label:
+          'FTC (2024), FTC Finalizes Changes to the Health Breach Notification Rule',
         href: 'https://www.ftc.gov/news-events/news/press-releases/2024/04/ftc-finalizes-changes-health-breach-notification-rule',
       },
       {
-        label: 'Android Developers, Create a notification: Set lock screen visibility',
+        label:
+          'Android Developers, Create a notification: Set lock screen visibility',
         href: 'https://developer.android.com/develop/ui/views/notifications/build-notification',
       },
       {
-        label: 'Apple Developer Documentation, hiddenPreviewsBodyPlaceholder (UNNotificationCategory)',
+        label:
+          'Apple Developer Documentation, hiddenPreviewsBodyPlaceholder (UNNotificationCategory)',
         href: 'https://developer.apple.com/documentation/usernotifications/unnotificationcategory/hiddenpreviewsbodyplaceholder',
       },
       {
@@ -304,12 +414,13 @@ const posts: Post[] = [
         href: 'https://www.courier.com/blog/hipaa-compliant-notifications',
       },
       {
-        label: 'Google Cloud, HIPAA compliance on Google Cloud (list of covered products)',
+        label:
+          'Google Cloud, HIPAA compliance on Google Cloud (list of covered products)',
         href: 'https://docs.cloud.google.com/docs/security/compliance/hipaa',
       },
       {
         label:
-          'Hassan et al. (2024), What is in Your App? Uncovering Privacy Risks of Female Health Applications, CHI EA \'24 (arXiv 2310.14490)',
+          "Hassan et al. (2024), What is in Your App? Uncovering Privacy Risks of Female Health Applications, CHI EA '24 (arXiv 2310.14490)",
         href: 'https://ar5iv.labs.arxiv.org/html/2310.14490',
       },
     ],
@@ -322,7 +433,10 @@ const posts: Post[] = [
         type: 'p',
         text: "That leak came from a push notification, and it's one of the easiest privacy mistakes to make in a women's health app. If you're a founder trying to get HIPAA compliant push notifications right, most of the fix is about what goes in the message and where the details live. I'm Amin, a Flutter developer who builds patient apps that connect to clinical data. This post covers push notifications first, then two quieter leaks: crash logs and analytics event names.",
       },
-      { type: 'h2', text: 'Why HIPAA compliant push notifications start with the lock screen' },
+      {
+        type: 'h2',
+        text: 'Why HIPAA compliant push notifications start with the lock screen',
+      },
       {
         type: 'p',
         text: "Once a notification arrives, the phone decides where it shows up: the lock screen, a smartwatch, or a tablet the whole family shares, and your login screen can't stop any of that.",
@@ -338,7 +452,7 @@ const posts: Post[] = [
       { type: 'h3', text: 'The Android detail most teams miss' },
       {
         type: 'p',
-        text: 'Android lets an app choose how much of a notification shows on the lock screen. Google\'s documentation describes three levels. VISIBILITY_PUBLIC shows everything and VISIBILITY_SECRET shows nothing. VISIBILITY_PRIVATE is the one most teams pick, and it still shows the app icon and the notification title. Only the body is hidden.',
+        text: "Android lets an app choose how much of a notification shows on the lock screen. Google's documentation describes three levels. VISIBILITY_PUBLIC shows everything and VISIBILITY_SECRET shows nothing. VISIBILITY_PRIVATE is the one most teams pick, and it still shows the app icon and the notification title. Only the body is hidden.",
       },
       {
         type: 'p',
@@ -363,9 +477,11 @@ const posts: Post[] = [
         type: 'img',
         src: unsplash('photo-1514464750060-00e6e34c8b8c', 1400),
         alt: 'A person holding a smartphone in one hand',
-        caption: 'Assume someone else can see the screen, and write every notification for that moment.',
+        caption:
+          'Assume someone else can see the screen, and write every notification for that moment.',
         credit: 'Jamie Street on Unsplash',
-        creditUrl: 'https://unsplash.com/photos/person-holding-phone-33oxtOMk6Ac',
+        creditUrl:
+          'https://unsplash.com/photos/person-holding-phone-33oxtOMk6Ac',
       },
       { type: 'h2', text: 'Leak two: PHI in crash logs' },
       {
@@ -397,7 +513,10 @@ const posts: Post[] = [
         type: 'p',
         text: 'The fix is simple. Use neutral event names like content_viewed with an ID that only your own server can map back, and keep conditions and pregnancy weeks out of property values.',
       },
-      { type: 'h2', text: 'HIPAA or the FTC Health Breach Notification Rule: which applies to you?' },
+      {
+        type: 'h2',
+        text: 'HIPAA or the FTC Health Breach Notification Rule: which applies to you?',
+      },
       {
         type: 'p',
         text: 'Plenty of consumer pregnancy and period apps aren\'t covered by HIPAA at all, and they still have rules to follow. The FTC updated its Health Breach Notification Rule in 2024 and said it applies to health apps and similar technologies that HIPAA does not cover. Under this rule a "breach" includes an unauthorized disclosure as well as a security incident. Sending pregnancy data to an ad platform without permission can count. Notices to users must go out within 60 calendar days of discovery, and if 500 or more people are affected, the FTC has to be told at the same time.',
@@ -451,7 +570,10 @@ const posts: Post[] = [
         type: 'p',
         text: "Crashlytics was not on Google Cloud's list of BAA-covered products when I checked in October 2026, and Google says not to use services outside that list for PHI. You can still use it for crash reports if no health data reaches it. Redact logs, breadcrumbs and custom keys before anything is sent.",
       },
-      { type: 'h3', text: 'How do I hide notification content on the lock screen?' },
+      {
+        type: 'h3',
+        text: 'How do I hide notification content on the lock screen?',
+      },
       {
         type: 'p',
         text: "On Android, use private visibility with a safe public version, and remember the title still shows. On iOS, set a placeholder for hidden previews, but don't count on users hiding them. On both, the safest setup is a generic message plus a data-only push that fetches the details after login.",
@@ -511,7 +633,7 @@ const posts: Post[] = [
       { type: 'h2', text: 'Why people drift away' },
       {
         type: 'p',
-        text: 'The same review looked at 62 studies. Only 9% of the apps fully kept participants engaged, 67% managed it partly, and 21% failed. One well-known example is Stanford\'s MyHeart Counts study, where the average person used the app for just 4.1 days, even though thousands signed up.',
+        text: "The same review looked at 62 studies. Only 9% of the apps fully kept participants engaged, 67% managed it partly, and 21% failed. One well-known example is Stanford's MyHeart Counts study, where the average person used the app for just 4.1 days, even though thousands signed up.",
       },
       { type: 'p', text: 'The reasons that come up again and again:' },
       {
@@ -532,7 +654,7 @@ const posts: Post[] = [
       { type: 'h3', text: '1. Get one real win into the first session' },
       {
         type: 'p',
-        text: "This one is my opinion, not a study finding. Let people do the core action once before you ask for everything else. If the app tracks blood pressure, let them log a reading and see where it sits in the first two minutes. A person who has already got something back is far more likely to return than one who has only filled in a profile.",
+        text: 'This one is my opinion, not a study finding. Let people do the core action once before you ask for everything else. If the app tracks blood pressure, let them log a reading and see where it sits in the first two minutes. A person who has already got something back is far more likely to return than one who has only filled in a profile.',
       },
       { type: 'h3', text: '2. Find the one habit and build around it' },
       {
@@ -541,13 +663,14 @@ const posts: Post[] = [
       },
       {
         type: 'p',
-        text: 'It is an observational study, so motivated people may simply log more. Still, the lesson is useful. Passive features are easy to use and easy to forget. Find the active thing that makes the app part of someone\'s routine, and make that action fast.',
+        text: "It is an observational study, so motivated people may simply log more. Still, the lesson is useful. Passive features are easy to use and easy to forget. Find the active thing that makes the app part of someone's routine, and make that action fast.",
       },
       {
         type: 'img',
         src: unsplash('photo-1434494878577-86c23bcb06b9', 1400),
         alt: 'A person tapping the screen of a smartwatch',
-        caption: 'Logging should take seconds. If it takes a minute, people stop.',
+        caption:
+          'Logging should take seconds. If it takes a minute, people stop.',
         credit: 'Luke Chesser on Unsplash',
         creditUrl:
           'https://unsplash.com/photos/person-clicking-apple-watch-smartwatch-rCOWMC8qf8A',
@@ -573,7 +696,7 @@ const posts: Post[] = [
       { type: 'h3', text: '5. Put a human somewhere in the loop' },
       {
         type: 'p',
-        text: 'Support from a person came up in both reviews. In one study cited by Amagai, 90% of participants who downloaded the app completed four months of coaching. Most startups can\'t afford a coach for every user, so start smaller: a message from the care team, a community space, or a weekly summary a real person wrote and signed.',
+        text: "Support from a person came up in both reviews. In one study cited by Amagai, 90% of participants who downloaded the app completed four months of coaching. Most startups can't afford a coach for every user, so start smaller: a message from the care team, a community space, or a weekly summary a real person wrote and signed.",
       },
       {
         type: 'img',
@@ -610,7 +733,7 @@ const posts: Post[] = [
       },
       {
         type: 'p',
-        text: "I use the same approach on every MVP, and you can see the steps on my [process page](/process) and what each package covers on the [pricing page](/pricing). My [SocietyLedger case study](/work/society-ledger) is a different domain, but the lesson carries over. The whole product depends on members doing one small thing every month, which is paying and uploading proof. Find that one action and protect it.",
+        text: 'I use the same approach on every MVP, and you can see how I [plan and price the work](/process). My [SocietyLedger case study](/work/societyledger) is a different domain, but the lesson carries over. The whole product depends on members doing one small thing every month, which is paying and uploading proof. Find that one action and protect it.',
       },
       { type: 'h2', text: 'A quick checklist' },
       {
@@ -637,7 +760,9 @@ const posts: Post[] = [
 ]
 
 export function getAllPosts(): Post[] {
-  return [...posts].sort((a, b) => b.datePublished.localeCompare(a.datePublished))
+  return [...posts].sort((a, b) =>
+    b.datePublished.localeCompare(a.datePublished),
+  )
 }
 
 export function getPost(slug: string): Post | undefined {

@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: service.title,
     description: service.description,
     alternates: { canonical: url },
-    openGraph: { title: service.title, description: service.description, url, images: [{ url: '/og-image.png' }], type: 'website' },
-    twitter: { card: 'summary_large_image', title: service.title, description: service.description, images: ['/og-image.png'] },
+    openGraph: { title: service.title, description: service.description, url, images: [{ url: '/share.png' }], type: 'website' },
+    twitter: { card: 'summary_large_image', title: service.title, description: service.description, images: ['/share.png'] },
   }
 }
 
@@ -33,6 +33,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const service = getService(slug)
   if (!service) notFound()
 
+  const repair = slug === 'flutter-app-repair'
+  const firstRelease = slug === 'mvp-development-for-startups' || slug === 'flutter-app-development-for-startups'
+  const contactUrl = repair ? '/contact?project=repair'
+    : firstRelease ? '/contact?project=build'
+    : slug === 'web-app-development-for-startups' ? '/contact?project=web'
+    : '/contact'
   const group = service.group ?? 'startup'
   const isWomensHealth = group === 'womens-health'
   // Three related services: the same group first, then the rest.
@@ -82,7 +88,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <PageHero eyebrow="Services" title={service.h1} subtitle={service.summary} />
 
-      <main className="w-full px-4 md:px-8 pb-24">
+      <main id="content" className="w-full px-4 md:px-8 pb-24">
         <div className="max-w-3xl mx-auto space-y-16 md:space-y-20">
           <section className="space-y-5 text-base md:text-lg text-gray-300 leading-relaxed">
             {service.intro.map((p) => (
@@ -91,27 +97,27 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </section>
 
           <section className="rounded-2xl border border-white/10 bg-white/[0.02] p-6 md:p-9">
-            <h2 className="text-lg md:text-xl font-bold text-white mb-3">Who this is for</h2>
-            <p className="text-sm md:text-base text-gray-400 leading-relaxed">{service.audience}</p>
+            <h2 className="text-lg md:text-xl font-semibold text-white mb-3">Who this is for</h2>
+            <p className="text-base text-gray-400 leading-relaxed">{service.audience}</p>
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-8">What I can build for you</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold text-white mb-8">{repair ? 'What’s blocking your release?' : 'What I can build for you'}</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
               {service.features.map((f) => (
                 <div key={f.title}>
-                  <h3 className="text-base md:text-lg font-bold text-white mb-1.5">{f.title}</h3>
-                  <p className="text-sm md:text-base text-gray-400 leading-relaxed">{f.body}</p>
+                  <h3 className="text-base md:text-lg font-semibold text-white mb-2">{f.title}</h3>
+                  <p className="text-base text-gray-400 leading-relaxed">{f.body}</p>
                 </div>
               ))}
             </div>
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">How I work on it</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold text-white mb-6">How I work on it</h2>
             <ul className="space-y-3">
               {service.approach.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm md:text-base text-gray-300 leading-relaxed">
+                <li key={item} className="flex items-start gap-3 text-base text-gray-300 leading-relaxed">
                   <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-emerald-400" />
                   {item}
                 </li>
@@ -120,24 +126,24 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             {isWomensHealth ? (
               <p className="mt-6 text-sm text-gray-500 leading-relaxed">
                 See the full{' '}
-                <Link href="/process#womens-health" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                  five-step process
+                <Link href="/process" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  process and pricing
                 </Link>{' '}
                 or{' '}
-                <Link href="/why-me" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                  why women&apos;s health teams work with me
+                <Link href="/#about" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  read about me
                 </Link>
                 .
               </p>
             ) : (
               <p className="mt-6 text-sm text-gray-500 leading-relaxed">
                 To see how this plays out in a real project, read the{' '}
-                <Link href="/work/society-ledger" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                  SocietyLedger case study
+                <Link href={repair ? '/work/the-asl-shop' : '/work/societyledger'} className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  {repair ? 'ASL Shop case study' : 'SocietyLedger case study'}
                 </Link>{' '}
                 or see the{' '}
-                <Link href="/process#startup-mvp" className="text-gray-300 underline underline-offset-4 hover:text-white">
-                  five-step process
+                <Link href="/process" className="text-gray-300 underline underline-offset-4 hover:text-white">
+                  process and pricing
                 </Link>
                 .
               </p>
@@ -145,12 +151,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           </section>
 
           <section>
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Common questions</h2>
+            <h2 className="text-2xl md:text-3xl font-semibold text-white mb-6">Common questions</h2>
             <div className="divide-y divide-white/10 border-y border-white/10">
               {service.faqs.map((f) => (
                 <div key={f.q} className="py-6">
-                  <h3 className="text-base font-bold text-white mb-1.5">{f.q}</h3>
-                  <p className="text-sm md:text-base text-gray-400 leading-relaxed">{f.a}</p>
+                  <h3 className="text-base font-semibold text-white mb-2">{f.q}</h3>
+                  <p className="text-base text-gray-400 leading-relaxed">{f.a}</p>
                 </div>
               ))}
             </div>
@@ -161,7 +167,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             <ul className="space-y-2">
               {service.related.map((r) => (
                 <li key={r.href}>
-                  <Link href={r.href} className="text-sm md:text-base text-gray-300 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white">
+                  <Link href={r.href} className="text-base text-gray-300 underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white">
                     {r.label}
                   </Link>
                 </li>
@@ -169,18 +175,18 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
             </ul>
           </section>
 
-          <section className="text-center rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.06] to-white/0 px-6 py-10 md:p-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3">
-              {isWomensHealth ? 'Have a pilot or launch coming up?' : 'Have a project in mind?'}
+          <section className="service-inquiry">
+            <h2 className="text-2xl md:text-3xl font-semibold text-white mb-3">
+              {repair ? 'Where does the app get stuck?' : isWomensHealth ? 'Have a pilot or launch coming up?' : 'Have a project in mind?'}
             </h2>
-            <p className="text-gray-400 text-sm md:text-base max-w-md mx-auto mb-6">
-              Tell me what you&apos;re building and when you want to launch. I&apos;ll say honestly whether I&apos;m a good fit.
+            <p className="text-gray-400 text-base max-w-md mx-auto mb-6">
+              {repair ? 'Tell me what you tried, what happened and which phone you used. Please leave out private data.' : 'Tell me what you want people to do. If you’re considering another technology or already use one, I’ll help you compare your options.'}
             </p>
             <Link
-              href="/contact"
+              href={contactUrl}
               className="inline-block px-8 py-3 md:py-4 rounded-lg bg-white text-black font-semibold hover:bg-gray-200 transition-colors duration-300"
             >
-              Get in touch
+              {repair ? 'Describe the problem' : firstRelease ? 'Plan your first release' : 'Discuss your project'}
             </Link>
           </section>
 
@@ -191,12 +197,12 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 <Link
                   key={s.slug}
                   href={`/services/${s.slug}`}
-                  className="group rounded-xl border border-white/10 bg-white/[0.02] p-5 hover:border-white/25 transition-colors"
+                  className="service-link"
                 >
-                  <p className="text-sm font-semibold text-white">{s.name}</p>
-                  <span className="mt-3 inline-flex items-center gap-1.5 text-xs text-gray-400 group-hover:text-white transition-colors">
+                  <p className="text-base">{s.name}</p>
+                  <span className="service-label">
                     Read more
-                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight size={18} strokeWidth={1.5} aria-hidden />
                   </span>
                 </Link>
               ))}

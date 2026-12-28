@@ -24,17 +24,17 @@ const services: Service[] = [
     description:
       'MVP developer for early-stage startups. A Flutter app for iOS and Android, a Next.js web app, and a Supabase backend, built by one person you talk to directly.',
     h1: 'MVP development for startups',
-    summary: 'A first version of your app or web product, built by one developer and in front of real users sooner.',
+    summary: 'What would your first customer pay for? I’ll help you choose a single task to test and build the mobile or web app around it.',
     intro: [
-      "An MVP exists to answer one question: will people use this? Everything that doesn't help answer it can wait. I help founders pick the smallest version worth building, then build it, so you learn from real users before you spend a bigger budget.",
-      "I've built Flutter apps for five years, plus web apps in Next.js on a Supabase backend. I take one startup project at a time and handle design handoff, code, backend and store release myself. You talk to the person writing the code.",
+      "Say you want to sell a course. If you already have an audience and a website, you might learn more from selling one lesson there than from building an entire app. I’d start by asking where your first ten learners will come from.",
+      "If those learners need to watch on the train without a connection, the first version changes. Now I’d look at a Flutter app and test whether a paid lesson still opens offline. We’ll put that test in the plan before I quote development.",
     ],
     audience:
       'Non-technical founders, solo founders and small early-stage teams who need a first app or web product and have no in-house developer yet.',
     features: [
       {
         title: 'Scope the smallest useful version',
-        body: 'We write down who the first user is, the one job the product does for them, and what waits for version two. Most MVPs fail by carrying too much, so we cut early.',
+        body: 'We’ll agree on one task to test with a customer. For the course example, a learner buys a lesson and watches it. Ratings and recommendations can wait.',
       },
       {
         title: 'Mobile app, web app, or both',
@@ -49,7 +49,7 @@ const services: Service[] = [
         body: 'I set up the App Store and Google Play listings and ship the first release with you.',
       },
       {
-        title: 'Code you own',
+        title: 'Code and handover notes',
         body: 'You get the repository and short notes, so a future hire or agency can take over without a rewrite.',
       },
     ],
@@ -71,17 +71,17 @@ const services: Service[] = [
       },
       {
         q: 'Should I build an app or a website first?',
-        a: 'If your users need push notifications, the camera or offline use, start with the app. If they will find you through search or you sell to businesses, start with the web. We settle it in the first call.',
+        a: 'If your users need push notifications, the camera or offline use, start with the app. If they will find you through search or you sell to businesses, start with the web. Tell me how your first customers will find you and I’ll suggest where to start.',
       },
       {
         q: 'Who owns the code?',
-        a: 'You do. You get the repository and the release notes at every handover.',
+        a: 'You control the repository. Our written agreement covers rights to the custom code, and third-party libraries keep their own licences.',
       },
     ],
     related: [
       { label: 'Flutter apps for startups', href: '/services/flutter-app-development-for-startups' },
       { label: 'Web apps and websites for startups', href: '/services/web-app-development-for-startups' },
-      { label: 'Projects and case studies', href: '/work' },
+      { label: 'What belongs in a first release?', href: '/blog/first-version-of-my-app' },
     ],
   },
   {
@@ -91,20 +91,20 @@ const services: Service[] = [
     description:
       'Flutter developer for startups that need a first iOS and Android app. One codebase, a Supabase backend, and payments if the app needs them.',
     h1: 'Flutter app development for startups',
-    summary: 'One Flutter codebase for iOS and Android, with a backend and payments when the app needs them.',
+    summary: 'I’ll build your first iOS and Android release in Flutter. Each week you can try it on your phone and tell me what needs to change.',
     intro: [
-      'Most startups ask the same thing of a first app. Real users can install it, it works, and it can still be changed next month. Flutter fits that well because one codebase ships to both iOS and Android, so you pay for one build and chase one set of bugs.',
-      "I've written Flutter for five years. The apps I've shipped include payment apps, a society management app and MVPs for early teams. I do the screens, the state management, the API work and the store release myself, so you only ever talk to one person.",
+      'When I built SocietyLedger, I put the upload button next to the amount a resident owed. A resident paying maintenance could see which bill the receipt belonged to without searching through a separate list of payments.',
+      "I’ll ask you to walk me through a task like that in your own app. Flutter lets me share much of the code between iOS and Android. I’ll flag where the platforms need separate work, especially for purchases and permissions.",
     ],
     audience:
       'Founders without a technical co-founder, and small teams who want a first version in front of users before they commit to a bigger build.',
     features: [
       {
-        title: 'A first version with a clear edge',
-        body: 'We agree on what goes into version one and what waits. Most first apps try to carry too much, and cutting early is the cheapest way to launch sooner.',
+        title: 'A first release you can test',
+        body: 'For a receipt upload, I’d include the confirmation screen and the option to retry an interrupted upload in the first estimate.',
       },
       {
-        title: 'State management that holds up',
+        title: 'Keeping track of progress',
         body: "I use BLoC with clean architecture. If your team already runs on GetX or Provider, I'm comfortable there too. Features stay easy to test and change.",
       },
       {
@@ -122,8 +122,8 @@ const services: Service[] = [
     ],
     approach: [
       'You get a build you can tap through every week, on a real phone.',
-      'Business rules sit on the server, so a modified app cannot get around them.',
-      'The code is split into clear layers, so another developer can take over without a rewrite.',
+      'I check access on the server, including what each signed-in user can view and edit.',
+      'I separate the screens from the rules behind them and include setup notes for the next developer.',
       'Any decision that is not obvious gets a short written note.',
       'I work with Claude Code to move faster, and I review every change it makes before it reaches your repository.',
     ],
@@ -142,8 +142,44 @@ const services: Service[] = [
       },
     ],
     related: [
-      { label: 'SocietyLedger case study', href: '/work/society-ledger' },
-      { label: 'Web apps and websites for startups', href: '/services/web-app-development-for-startups' },
+      { label: 'What affects the cost of a mobile app?', href: '/blog/mobile-app-development-cost' },
+      { label: 'Get an existing Flutter app ready for release', href: '/services/flutter-app-repair' },
+    ],
+  },
+  {
+    slug: 'flutter-app-repair',
+    name: 'Flutter app repair and takeover',
+    title: 'Flutter App Repair & Project Takeover | Amin Ganja',
+    description: 'Stuck with a Flutter app that crashes, fails at checkout or won’t pass store review? Send the symptoms and I’ll explain what I’d check first.',
+    h1: 'Flutter app repair and project takeover',
+    summary: 'If your last developer left or a release is stuck, tell me the last thing that worked and what changed. I’ll help you decide what’s worth keeping.',
+    intro: [
+      '“Customers paid but the lesson is still locked.” That’s enough for a first message. I’d ask if the buyer got a receipt, whether the lesson opens after signing in again and which phone they used.',
+      'Those answers help me decide where to look. If the purchase went through, I’d check how the app grants access before changing checkout. In The ASL Shop, connecting a purchase to the right course was my part of the build.',
+    ],
+    audience: 'You have an existing Flutter project and a specific problem, or a half-finished build and a deadline. If you only have an installed app, tell me who holds the source code so we can start there.',
+    features: [
+      { title: 'A build that won’t run', body: 'I check which version last shipped and try to build it from the repository. That tells us whether the next job is setup work or a change to the app.' },
+      { title: 'A crash after an update', body: 'I follow the steps on the affected platform and compare them with the last working release. We’ll use those steps to check the fix.' },
+      { title: 'A purchase with no access', body: 'I trace a test order from the store receipt to the account that should have access, then check what happens when the buyer returns.' },
+      { title: 'An App Store or Google Play rejection', body: 'Share the review message with private details removed. I’ll check whether the reviewer needs clearer instructions or the app needs a change before resubmission.' },
+    ],
+    approach: [
+      'I’ll reply by email with the first questions I’d ask. That reply is free.',
+      'If I need to inspect the code to quote a repair, we’ll agree on the investigation fee and what you’ll get from it first.',
+      'We’ll write down the repair, price and a test you can repeat. For a locked lesson, that might mean reopening the app and playing the video without paying again.',
+      'You’ll try the updated build. If submission is part of the work, I’ll prepare the update and explain any store feedback.',
+    ],
+    faqs: [
+      { q: 'Can you finish an app another developer started?', a: 'Usually the first question is whether the code you have matches the build you’ve seen. I’ll check that before estimating the unfinished work.' },
+      { q: 'What will a Flutter repair cost?', a: 'A bug I can reproduce from a few steps is easier to quote than an occasional crash. I’ll separate the cost of finding the cause from the cost of fixing it when both are needed.' },
+      { q: 'Do I need to send you a password?', a: 'No. A description is enough for the first email. If I need access later, we’ll agree on which project permissions the work requires.' },
+      { q: 'Can you guarantee store approval?', a: 'Apple and Google make that decision. We’ll agree on which review changes the quote covers before I start.' },
+    ],
+    related: [
+      { label: 'What to collect before switching Flutter developers', href: '/blog/flutter-project-handover' },
+      { label: 'How I connected purchases to lessons in The ASL Shop', href: '/work/the-asl-shop' },
+      { label: 'What I charge for planning and repairs', href: '/process' },
     ],
   },
   {
@@ -153,7 +189,7 @@ const services: Service[] = [
     description:
       'Next.js, React and TypeScript web apps, dashboards and marketing sites for startups, built to load fast and be readable by search engines.',
     h1: 'Web app development for startups',
-    summary: 'Marketing sites, dashboards and web apps in Next.js, built to load fast and show up in search.',
+    summary: 'I build Next.js sites where customers can sign up and dashboards where your team can manage their accounts.',
     intro: [
       'A startup usually needs two kinds of web work. One is a public site that explains the product and brings in search traffic. The other is a logged-in app or dashboard where customers or your own team get things done. I build both with Next.js, React and TypeScript.',
       "You're looking at an example. This site runs on Next.js and Tailwind CSS, is hosted on Vercel, and sends its contact form through Resend.",
@@ -204,7 +240,7 @@ const services: Service[] = [
       },
     ],
     related: [
-      { label: 'About me and my stack', href: '/about' },
+      { label: 'How to compare app development quotes', href: '/blog/mobile-app-development-cost' },
       { label: 'Flutter apps for startups', href: '/services/flutter-app-development-for-startups' },
     ],
   },
@@ -215,7 +251,7 @@ const services: Service[] = [
     description:
       'I design Supabase and PostgreSQL backends for startups: database schema, row-level security, login, storage and server functions for your app.',
     h1: 'Supabase backend development',
-    summary: 'Database design, login, access rules and server functions on Supabase and PostgreSQL.',
+    summary: 'Who can see a payment receipt? Who can change it? I build those rules into your Supabase database alongside login and file storage.',
     intro: [
       "A backend decides whether an app can grow. A weak table design shows up months later as slow screens and awkward fixes. I design Supabase and PostgreSQL backends so the data model matches how the product really works.",
       'On SocietyLedger I started with four tables and ended up with twelve, because my first schema described who exists and said nothing about what happens. I wrote about that mistake on LinkedIn. Now I begin every backend by listing the events, then the tables.',
@@ -266,7 +302,7 @@ const services: Service[] = [
       },
     ],
     related: [
-      { label: 'SocietyLedger case study', href: '/work/society-ledger' },
+      { label: 'SocietyLedger case study', href: '/work/societyledger' },
       { label: 'Flutter apps for startups', href: '/services/flutter-app-development-for-startups' },
     ],
   },
@@ -277,7 +313,7 @@ const services: Service[] = [
     description:
       'I add Stripe, Razorpay and Cashfree payments to Flutter and web apps: checkout, subscriptions, payment records and receipts for startups.',
     h1: 'Payment integration for startups',
-    summary: 'Stripe, Razorpay and Cashfree in your Flutter or web app, with records that match your books.',
+    summary: 'I connect Stripe, Razorpay or Cashfree to your Flutter or web app so customers can pay and your team can check what happened to each order.',
     intro: [
       "Taking a payment is the easy part. The work is in what happens around it: a failed charge, a refund, a user who pays twice, a record your accountant can use. I've built payment features with Stripe, Razorpay and Cashfree, and I plan for those cases from the start.",
       'Razorpay and Cashfree are common choices for customers in India, and Stripe for international ones. Which one fits you depends on your market and the payment methods your users expect.',
@@ -327,7 +363,7 @@ const services: Service[] = [
       },
     ],
     related: [
-      { label: 'SocietyLedger case study', href: '/work/society-ledger' },
+      { label: 'SocietyLedger case study', href: '/work/societyledger' },
       { label: 'Backends and APIs', href: '/services/supabase-backend-development' },
     ],
   },
@@ -337,11 +373,11 @@ const services: Service[] = [
     name: 'Flutter developer in Ahmedabad',
     title: 'Flutter Developer in Ahmedabad | Amin Ganja',
     description:
-      'Flutter developer based in Ahmedabad with 5 years of experience. BLoC, Supabase and payments, for clients in India, the USA and Mexico. Open to remote work.',
+      'Flutter developer based in Ahmedabad. BLoC, Supabase and payments, for clients in India, the USA and Mexico. Open to remote work.',
     h1: 'Flutter developer in Ahmedabad',
-    summary: 'A Flutter developer who lives in Ahmedabad and works with teams in India, the USA and Mexico.',
+    summary: 'I’m based in Ahmedabad, India. I build Flutter apps for local founders and work remotely with teams in the US and Mexico.',
     intro: [
-      "I'm a Flutter developer in Ahmedabad with five years of experience. I build iOS and Android apps with Flutter and Dart, using BLoC and Clean Architecture, and I connect them to Supabase, Firebase or a REST API.",
+      "I'm a Flutter developer in Ahmedabad. I build iOS and Android apps with Flutter and Dart, using BLoC and Clean Architecture, and I connect them to Supabase, Firebase or a REST API.",
       "Most of my clients have been outside Ahmedabad: apps for teams in the USA, Mexico and across India. That has made me comfortable with remote work, written updates and agreed overlap hours, so where your team sits matters less than how clear the plan is.",
     ],
     audience:
@@ -377,7 +413,7 @@ const services: Service[] = [
       },
       {
         q: 'Are you available for full-time roles?',
-        a: 'I am open to remote Flutter roles. Send me the job description through the contact page and I will reply within a day.',
+        a: 'I am open to remote Flutter roles. Send me the job description through the contact page and I’ll reply by email.',
       },
       {
         q: 'Can I see apps you have worked on?',
@@ -395,11 +431,11 @@ const services: Service[] = [
     name: 'Hire a remote Flutter developer',
     title: 'Hire a Remote Flutter Developer | Amin Ganja',
     description:
-      'Hire a remote Flutter developer with 5 years of experience: BLoC, Supabase, payments and store releases. Direct contact, no agency layer.',
+      'Hire a remote Flutter developer for BLoC, Supabase, payments and store releases. Work directly with Amin Ganja.',
     h1: 'Hire a remote Flutter developer',
-    summary: 'A senior Flutter developer you talk to directly, with no agency in between.',
+    summary: 'I work directly with your team. Send the feature you need shipped, the state of the codebase and the hours you need to overlap.',
     intro: [
-      "If you need a Flutter developer who can own a feature from screen to store release, that is the work I've done for five years. I have shipped apps for clients in the USA, Mexico and India.",
+      "I take Flutter features from the first screen through store review. I have shipped apps for clients in the USA, Mexico and India.",
       'You deal with me directly. There is no account manager between us, so questions get answered by the person writing the code.',
     ],
     audience:
@@ -493,7 +529,7 @@ const services: Service[] = [
     faqs: [
       {
         q: 'How long does a pregnancy app take to build?',
-        a: 'A focused pilot version usually takes weeks, not months. You get the exact timeline in writing with your fixed price, within 48 hours of our first call.',
+        a: 'A weekly reading guide takes less time than a pilot that also connects patients with a clinic. Tell me what the pilot needs to test and I’ll outline the work and estimated dates in writing.',
       },
       {
         q: 'Can the app work for postpartum care only?',
@@ -564,7 +600,7 @@ const services: Service[] = [
     ],
     related: [
       { label: 'HIPAA compliant push notifications for pregnancy apps', href: '/blog/hipaa-compliant-push-notifications-pregnancy-apps' },
-      { label: 'Women\'s health app development pricing', href: '/pricing' },
+      { label: 'How I price development work', href: '/process' },
     ],
   },
   {
@@ -616,7 +652,7 @@ const services: Service[] = [
       },
       {
         q: 'What does a menopause app cost to build?',
-        a: 'It depends on the features in your first version. After a 20-minute call you get a written scope and one fixed price within 48 hours.',
+        a: 'A personal symptom log and a tool that shares records with a clinician involve different permissions and testing. I’ll quote the features you choose for the first release in writing.',
       },
     ],
     related: [
@@ -682,7 +718,7 @@ const services: Service[] = [
     ],
     related: [
       { label: 'HIPAA compliant push notifications for pregnancy apps', href: '/blog/hipaa-compliant-push-notifications-pregnancy-apps' },
-      { label: 'Why women\'s health teams work with me', href: '/why-me' },
+      { label: 'About me and my work', href: '/#about' },
     ],
   },
 ]
